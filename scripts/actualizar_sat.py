@@ -1,0 +1,103 @@
+"""Lee las páginas PÚBLICAS del SAT de Chía y genera datos_sat.js para el tablero.
+Se ejecuta en GitHub Actions cada 15 minutos. No usa claves ni datos protegidos."""
+import json, re, datetime as dt, os, html
+from urllib.request import Request, urlopen
+from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
+
+B = "https://gestionderiesgosrioschia.com.co/"
+TZ = ZoneInfo("America/Bogota")
+UA = {"User-Agent": "Mozilla/5.0 (MonitoreoMeteorologicoChia; +https://gestion-riesgo-desastres-chia.github.io/monitoreo/)"}
+
+def get(url):
+    with urlopen(Request(url, headers=UA), timeout=40) as r:
+        return r.read().decode("utf-8", "replace")
+
+def txt(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+def main():
+    now = dt.datetime.now(TZ)
+    home = get(B + "camarasrios/?_=" + str(int(now.timestamp())))
+    P = []
+    m = re.search(r"const P = (\[[\s\S]*?\]);", home)
+    if m:
+        try: P = json.loads(m.group(1))
+        except Exception: P = []
+    est = []
+    for card in re.findall(r'<article class="card">([\s\S]*?)</article>', home):
+        v = re.search(r'<a class="ver" href="([^"]+)"', card)
+        if not v: continue
+        cid = v.group(1).strip("/")
+        name = txt((re.search(r"<h3>([\s\S]*?)</h3>", card) or [None, ""])[1])
+        tag = re.search(r'<span class="tag">([^<]+)</span>', card)
+        img = re.search(r'<img src="([^"]+)"', card)
+        niv = re.search(r'class="cl-n">([^<]+)<', card)
+        ce = re.search(r'class="cl-e cl-(\w+)">([^<]+)<', card)
+        q = re.search(r'class="cl-q"[^>]*>[\s\S]*?<b>([^<]+)</b>', card)
+        h = re.search(r'class="cl-h">([^<]+)<', card)
+        foto = img.group(1) if img and "fotos/nodo" in img.group(1) else None
+        fh = None
+        if foto:
+            mm = re.search(r"(\d{8})/(\d{6})", foto)
+            if mm:
+                d, t = mm.groups(); fh = f"{d[:4]}-{d[4:6]}-{d[6:]} {t[:2]}:{t[2:4]}:{t[4:]}"
+        cm = None
+        if niv:
+            x = re.search(r"([\d.,]+)\s*m", niv.group(1))
+            if x: cm = round(float(x.group(1).replace(",", ".")) * 100)
+        lect, dist = None, None
+        if h:
+            hh = re.search(r"Lectura (\d{1,2}:\d{2})", h.group(1)); dd = re.search(r"distancia (\d+)", h.group(1))
+            if hh and fh: lect = fh[:11] + hh.group(1) + ":00"
+            if dd: dist = int(dd.group(1))
+        est.append([cid, name, txt(tag.group(1)) if tag else "", True, cm is not None, cm, dist, lect,
+                    ce.group(1) if ce else "sin", txt(ce.group(2)) if ce else "", foto.split("camarasrios/")[-1] if foto else None,
+                    fh, None, None, txt(q.group(1)) if q else ""])
+    for p in P:
+        if p.get("off") and p.get("url"):
+            est.append([p["url"].strip("/"), p.get("n"), p.get("rio"), False, False, None, None, None, "sin", "", None, None, None, None, ""])
+    env = []
+    for blk in re.findall(r'<span class="env-k">([\s\S]*?)</span>([\s\S]*?)(?=<span class="env-k">|</section>)', home):
+        v = re.search(r'class="env-v">([\s\S]*?)</span>', blk[1]); g = re.search(r'class="env-tag">([\s\S]*?)</span>', blk[1]); s = re.search(r'class="sismo-sub">([\s\S]*?)</span>', blk[1])
+        env.append([txt(blk[0]), txt(v.group(1)) if v else "", txt(g.group(1)) if g else "", txt(s.group(1)) if s else ""])
+    nodos = {}
+    y = now - dt.timedelta(days=1)
+    for nid in ["darien", "peralta", "colombia", "emserchia"]:
+        last, rows = None, []
+        try:
+            t = get(B + "regleta" + nid + ".php")
+            fm = re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", t); vm = re.search(r"<td>\s*(-?[\d.]+)\s*</td>", t)
+            if fm and vm: last = [fm.group(1), float(vm.group(1))]
+            c = get(B + f"cuadro{nid}.php?fecha_inicio={y:%Y-%m-%d}&hora_inicio=00:00&fecha_fin={now:%Y-%m-%d}&hora_fin=23:59")
+            for a, b in re.findall(r"<td[^>]*>\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?)\s*</td>\s*<td[^>]*>\s*(-?[\d.,]+)\s*</td>", c):
+                rows.append([a[5:16], round(float(b.replace(",", ".")))])
+        except Exception as e:
+            print("nodo", nid, e)
+        rows.sort()
+        if len(rows) > 60:
+            k = -(-len(rows) // 60); rows = [r for i, r in enumerate(rows) if i % k == 0 or i == len(rows) - 1]
+        nodos[nid] = {"l": last, "r": rows}
+    # historial propio de niveles (7 días), a partir de las lecturas públicas
+    hist = {}
+    if os.path.exists("datos_sat.js"):
+        try:
+            old = json.loads(open("datos_sat.js", encoding="utf-8").read().split("window.SAT_DATA=", 1)[1].rstrip().rstrip(";"))
+            hist = old.get("h", {})
+        except Exception: hist = {}
+    lim = (now - dt.timedelta(days=7)).strftime("%Y-%m-%d %H:%M")
+    for e in est:
+        if e[5] is not None and e[7]:
+            arr = hist.setdefault(e[0], [])
+            if not arr or arr[-1][0] != e[7][:16]: arr.append([e[7][:16], e[5]])
+            hist[e[0]] = [x for x in arr if x[0] >= lim]
+    if not est:
+        raise SystemExit("La página del SAT no devolvió tarjetas: no se actualiza.")
+    data = {"g": now.strftime("%Y-%m-%d %H:%M:%S"), "e": est, "env": env, "n": nodos, "h": hist, "pub": 1}
+    open("datos_sat.js", "w", encoding="utf-8").write(
+        "/* Datos públicos del SAT Chía para MONITOREO METEOROLÓGICO CHÍA. Se actualiza solo cada 15 minutos. */\nwindow.SAT_DATA=" +
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("ok", len(est), "estaciones,", len(env), "sensores")
+
+if __name__ == "__main__":
+    main()
