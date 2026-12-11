@@ -1419,6 +1419,17 @@ setInterval(()=>{if(vId&&!document.hidden){const sc=$('#camDlg').scrollTop;rende
 
 applyMode();
 
+/* ---- todos los nodos con la misma regleta animada ---- */
+function enhanceNodes(){const g=$('#satGrid');if(!g||typeof NODES==='undefined')return;
+  NODES.forEach((nd,i)=>{const card=g.children[i];if(!card||card.querySelector('.staff'))return;const S=SAT[nd.id]||{};const L0=S.last||null;const v=L0?L0.v:null;
+    const c=CAMD[nd.id];const cam=c&&c.nivel?`<div class="dl" style="margin-top:6px">Nivel por cámara SAT: <b>${esc(c.nivel)}</b>${c.estado?' · '+esc(c.estado):''}${c.lect?' · '+esc(c.lect.replace('Lectura ','').split(' · ')[0]):''}</div>`:'';
+    const box=document.createElement('div');box.className='duo';
+    box.innerHTML=`${staffSVG(nd.id,v,SATTHR[nd.id]||[])}<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><div class="dist">${v==null?'—':fmt(v,1)}<small>cm</small></div><div class="dl">${v==null?'Sin lecturas del sensor ultrasónico':'Último dato del sensor: '+esc(fDate(L0.t))}</div>${cam}</div>`;
+    const head=card.querySelector('.nh');if(head)head.after(box);else card.prepend(box);
+    [...card.querySelectorAll('div,p')].filter(d=>!d.children.length&&/no ha informado lecturas/i.test(d.textContent)).forEach(d=>d.remove());
+    if(v==null||!L0||(Date.now()-L0.t)>3600000)card.classList.add('stale')})}
+{const _rs=renderSat;renderSat=function(){_rs.apply(this,arguments);try{enhanceNodes()}catch(e){console.error(e)}}}
+
 /* ================= Ciclo de actualización ================= */
 let period=+store.get('chia-every',60),left=period,paused=false,busy=false;$('#every').value=String(period);
 let FLASH=[];function tickerFlash(m){FLASH.unshift([m,Date.now()]);FLASH=FLASH.filter(f=>Date.now()-f[1]<600000).slice(0,4)}
