@@ -1434,7 +1434,7 @@ function enhanceNodes(){const g=$('#satGrid');if(!g||typeof NODES==='undefined')
 {const _rs=renderSat;renderSat=function(){_rs.apply(this,arguments);try{enhanceNodes()}catch(e){console.error(e)}}}
 
 /* ---- OpenStreetMap: varios servidores Overpass, directo (permiten lectura desde la página) ---- */
-let OSMST=null;async function ovp(q){try{if(!OSMST)OSMST=await (await fetch('https://gestion-riesgo-desastres-chia.github.io/monitoreo/osm.json',{cache:'no-cache'})).json();const el=/waterway/.test(q)?OSMST.rios:OSMST.base;if(el&&el.length)return{elements:el}}catch(e){}
+var OSMST=null;async function ovp(q){try{if(!OSMST)OSMST=await (await fetch('https://gestion-riesgo-desastres-chia.github.io/monitoreo/osm.json',{cache:'no-cache'})).json();const el=/waterway/.test(q)?OSMST.rios:OSMST.base;if(el&&el.length)return{elements:el}}catch(e){}
   const U=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];let err;
   for(const u of U){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),25000);try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.elements)throw new Error('vacío');return j}catch(e){err=e}finally{clearTimeout(t)}}throw err}
 /* ---- focos NASA FIRMS calculados por GitHub (sin bloqueo del navegador) ---- */
