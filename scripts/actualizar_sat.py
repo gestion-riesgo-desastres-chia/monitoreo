@@ -1,6 +1,6 @@
 """Lee las páginas PÚBLICAS del SAT de Chía y genera datos_sat.js para el tablero.
 Se ejecuta en GitHub Actions cada 15 minutos. No usa claves ni datos protegidos."""
-import json, re, datetime as dt, os, html
+import json, re, datetime as dt, os, html, math, csv, io
 from urllib.request import Request, urlopen
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -15,6 +15,58 @@ def get(url):
 
 def txt(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+def firms(now):
+    """Focos de calor NASA FIRMS (últimas 24 h) a menos de 60 km de Chía."""
+    lat0, lon0 = 4.8617, -74.0583
+    srcs = [("VIIRS S-NPP", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_America_24h.csv"),
+            ("VIIRS NOAA-20", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_South_America_24h.csv"),
+            ("MODIS", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_South_America_24h.csv")]
+    out, ok = [], 0
+    for name, url in srcs:
+        try:
+            rows = csv.DictReader(io.StringIO(get(url)))
+            ok += 1
+            for r in rows:
+                la, lo = float(r["latitude"]), float(r["longitude"])
+                if abs(la - lat0) > 0.6 or abs(lo - lon0) > 0.6: continue
+                d = 2 * 6371 * math.asin(math.sqrt(math.sin(math.radians(la - lat0) / 2) ** 2 + math.cos(math.radians(lat0)) * math.cos(math.radians(la)) * math.sin(math.radians(lo - lon0) / 2) ** 2))
+                if d > 60: continue
+                t = r["acq_time"].zfill(4)
+                out.append([round(la, 4), round(lo, 4), round(d, 1), name, r.get("confidence", ""), float(r.get("frp") or 0), f"{r['acq_date']}T{t[:2]}:{t[2:]}:00Z"])
+        except Exception as e:
+            print("firms", name, e)
+    out.sort(key=lambda x: x[2])
+    return {"t": now.strftime("%Y-%m-%d %H:%M:%S"), "ok": ok, "l": out} if ok else None
+
+OVP = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter",
+       "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+Q_RIOS = '[out:json][timeout:25];(way["waterway"="river"]["name"~"Fr[ií]o|Bogot",i](4.80,-74.13,4.96,-73.99);node["place"]["name"~"Cairo|Ibar[oó]",i](4.80,-74.13,4.96,-73.99);way["place"]["name"~"Cairo|Ibar[oó]",i](4.80,-74.13,4.96,-73.99););out geom;'
+Q_BASE = '[out:json][timeout:60];(node["place"~"^(neighbourhood|suburb|quarter|hamlet|village|isolated_dwelling|locality)$"](4.81,-74.13,4.94,-73.98);way["place"~"^(neighbourhood|suburb|quarter)$"](4.81,-74.13,4.94,-73.98);way["highway"~"^(trunk|primary|secondary)$"](4.81,-74.13,4.94,-73.98););out center geom;'
+
+def overpass(q):
+    from urllib.parse import urlencode
+    for u in OVP:
+        try:
+            req = Request(u, data=urlencode({"data": q}).encode(), headers=UA)
+            with urlopen(req, timeout=120) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            print("overpass", u, e)
+    return None
+
+def osm_static():
+    """Capas de OpenStreetMap (ríos, barrios, vías) guardadas una vez por semana en osm.json."""
+    if os.path.exists("osm.json") and (dt.datetime.now().timestamp() - os.path.getmtime("osm.json")) < 6 * 86400:
+        try:
+            if json.load(open("osm.json", encoding="utf-8")).get("base"): return
+        except Exception: pass
+    r, b = overpass(Q_RIOS), overpass(Q_BASE)
+    if r and b:
+        json.dump({"t": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "rios": r.get("elements", []), "base": b.get("elements", [])},
+                  open("osm.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print("osm ok")
 
 def main():
     now = dt.datetime.now(TZ)
@@ -94,10 +146,14 @@ def main():
     if not est:
         raise SystemExit("La página del SAT no devolvió tarjetas: no se actualiza.")
     data = {"g": now.strftime("%Y-%m-%d %H:%M:%S"), "e": est, "env": env, "n": nodos, "h": hist, "pub": 1}
+    f = firms(now)
+    if f: data["f"] = f
     open("datos_sat.js", "w", encoding="utf-8").write(
         "/* Datos públicos del SAT Chía para MONITOREO METEOROLÓGICO CHÍA. Se actualiza solo cada 15 minutos. */\nwindow.SAT_DATA=" +
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print("ok", len(est), "estaciones,", len(env), "sensores")
 
 if __name__ == "__main__":
+    try: osm_static()
+    except Exception as e: print("osm", e)
     main()
