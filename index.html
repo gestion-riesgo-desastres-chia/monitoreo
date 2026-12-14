@@ -790,7 +790,7 @@ async function loadOSM(force){
   const bb='(4.80,-74.13,4.96,-73.99)';
   const q=`[out:json][timeout:25];(way["waterway"="river"]["name"~"Fr[ií]o|Bogot",i]${bb};node["place"]["name"~"Cairo|Ibar[oó]",i]${bb};way["place"]["name"~"Cairo|Ibar[oó]",i]${bb};);out geom;`;
   let data=store.get('chia-osm-v1',null);
-  try{if(!data||force){data=await getJSON('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q),{},30000);store.set('chia-osm-v1',{elements:data.elements})}
+  try{if(!data||force){data=await ovp(q);store.set('chia-osm-v1',{elements:data.elements})}
     let rivers=0;(data.elements||[]).forEach(el=>{
       if(el.type==='way'&&el.tags&&el.tags.waterway==='river'&&el.geometry){rivers++;const bog=/bogot/i.test(el.tags.name);
         L.polyline(el.geometry.map(g=>[g.lat,g.lon]),{color:bog?'#1E88E5':'#4FC3F7',weight:bog?5:4,opacity:.35}).addTo(map);
@@ -1099,7 +1099,7 @@ SRC.base=['OpenStreetMap · barrios y avenidas'];setSrc('base','load','consultan
 async function loadBase(){const bb='(4.81,-74.13,4.94,-73.98)';
   const q=`[out:json][timeout:40];(node["place"~"^(neighbourhood|suburb|quarter|hamlet|village|isolated_dwelling|locality)$"]${bb};way["place"~"^(neighbourhood|suburb|quarter)$"]${bb};way["highway"~"^(trunk|primary|secondary)$"]${bb};);out center geom;`;
   let c=store.get('chia-base-v1',null);if(c&&c.els&&Date.now()-c.t<7*86400000){drawBase(c.els);return}
-  try{const d=await getJSON('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q),{},45000);
+  try{const d=await ovp(q);
     const els=d.elements.map(e=>({lat:e.lat,lon:e.lon,center:e.center,tags:{name:e.tags&&e.tags.name,ref:e.tags&&e.tags.ref,place:e.tags&&e.tags.place,highway:e.tags&&e.tags.highway},geometry:e.tags&&e.tags.highway?e.geometry:undefined}));
     drawBase(els);store.set('chia-base-v1',{t:Date.now(),els})}catch(e){setSrc('base','bad','sin conexión')}}
 
@@ -1283,11 +1283,12 @@ function applySatData(){const D=window.SAT_DATA;if(!D||!D.e)return;const g=Date.
   D.e.forEach(r=>{const[id,nm,rio,act,cal,niv,dist,lect,clase,estado,foto,fh,rev,conf,cau]=r;if(!act){CAMD[id]=Object.assign(CAMD[id]||{},{n:(CAMS.find(c=>c[0]===id)||[])[1]||nm,rio,off:true});return}
     const ft=fh?Date.parse(fh.replace(' ','T')):null;const old=CAMD[id]||{};if(old.ft&&ft&&old.ft>ft)return;
     CAMD[id]=Object.assign(old,{n:(CAMS.find(c=>c[0]===id)||[])[1]||old.n||nm,rio,foto:foto?CAMB+foto:old.foto,ft,nivel:niv!=null?fmt(niv/100,2)+' m':'',estado:cal?estado:'',lv:cal?(CLV[clase]??null):null,
-      lt:lect?Date.parse(lect.replace(' ','T')):ft,caudal:cau||'',lect:lect?`Lectura ${lect.slice(11,16)}${dist!=null?' · distancia '+dist+' cm':''}`:(fh?'Última foto '+fh.slice(11,16):''),rev,conf,cal});
+      lt:lect?Date.parse(lect.replace(' ','T')):ft,caudal:cau||'',lect:lect?`Lectura ${lect.slice(11,16)}${dist!=null?' · distancia '+dist+' cm':''}`:(fh?'Última foto '+fh.slice(11,16):''),rev:rev??old.rev,conf:conf??old.conf,cal});
     if(cal&&niv!=null&&ft)histAdd(id,ft,niv)});
   if(D.h){Object.entries(D.h).forEach(([id,arr])=>arr.forEach(([t,v])=>histAdd(id,Date.parse(t.replace(' ','T')),v)))}
   if(D.env&&D.env.length){SATENV={t:g,env:D.env.map(x=>({k:x[0],v:x[1],tag:x[2],sub:x[3]}))};store.set('chia-sat-env-v1',SATENV)}
-  store.set('chia-cams-v2',CAMD);store.set('chia-cam-hist-v1',CHIST);if(!camOK||camOK<g)camOK=g;renderCams();renderHot();
+  try{applyFirms(D)}catch(e){}
+  store.set('chia-cams-v2',CAMD);store.set('chia-cam-hist-v1',CHIST);if(!camOK||camOK<g)camOK=g;renderCams();renderHot();setSrc('cams','ok','datos del SAT de las '+String(D.g).slice(11,16));
   if(D.n&&typeof NODES!=='undefined'){const yr=String(D.g).slice(0,4);NODES.forEach(nd=>{const x=D.n[nd.id];if(!x)return;
     const rows=(x.r||[]).map(([t,v])=>({t:new Date(+yr,+t.slice(0,2)-1,+t.slice(3,5),+t.slice(6,8),+t.slice(9,11)),v}));
     if(x.l){const lt=new Date(x.l[0].replace(' ','T'));if(!rows.some(r=>+r.t===+lt))rows.push({t:lt,v:x.l[1]});try{store.set('chia-sat-ultimo-'+nd.id,{t:+lt,v:x.l[1]})}catch(e){}}
@@ -1310,7 +1311,9 @@ async function probeCams(){if(probing)return;probing=true;try{
   store.set('chia-cams-v2',CAMD);renderCams()}finally{probing=false}}
 function histNote(id){const c=CAMD[id];c.fotoNueva=1}
 setInterval(probeCams,120000);setTimeout(probeCams,8000);
-function loadSatFile(){const s=document.createElement('script');s.src='datos_sat.js?t='+Date.now();s.onload=()=>{applySatData();s.remove()};s.onerror=()=>s.remove();document.head.appendChild(s)}
+const SAT_PUB='https://gestion-riesgo-desastres-chia.github.io/monitoreo/datos_sat.js';
+function loadSatScript(u,next){const s=document.createElement('script');s.src=u+'?t='+Date.now();s.onload=()=>{try{applySatData()}catch(e){console.error(e)}s.remove();next&&next()};s.onerror=()=>{s.remove();next&&next()};document.head.appendChild(s)}
+function loadSatFile(){loadSatScript('datos_sat.js',()=>{if(location.protocol==='file:')loadSatScript(SAT_PUB)})}
 var CAMLV=0;let CAMD=store.get('chia-cams-v2',{}),SATENV=store.get('chia-sat-env-v1',null),camOK=null;
 const photoT=p=>{const m=String(p||'').match(/(\d{8})\/(\d{6})/);if(!m)return null;const s=m[1]+m[2];return+new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12),+s.slice(12,14))};
 async function loadCams(){const tx=await getText(CAMB+'?_='+Date.now(),25000);const doc=new DOMParser().parseFromString(tx,'text/html');let n=0;
@@ -1430,6 +1433,16 @@ function enhanceNodes(){const g=$('#satGrid');if(!g||typeof NODES==='undefined')
     if(v==null||!L0||(Date.now()-L0.t)>3600000)card.classList.add('stale')})}
 {const _rs=renderSat;renderSat=function(){_rs.apply(this,arguments);try{enhanceNodes()}catch(e){console.error(e)}}}
 
+/* ---- OpenStreetMap: varios servidores Overpass, directo (permiten lectura desde la página) ---- */
+let OSMST=null;async function ovp(q){try{if(!OSMST)OSMST=await (await fetch('https://gestion-riesgo-desastres-chia.github.io/monitoreo/osm.json',{cache:'no-cache'})).json();const el=/waterway/.test(q)?OSMST.rios:OSMST.base;if(el&&el.length)return{elements:el}}catch(e){}
+  const U=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];let err;
+  for(const u of U){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),25000);try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.elements)throw new Error('vacío');return j}catch(e){err=e}finally{clearTimeout(t)}}throw err}
+/* ---- focos NASA FIRMS calculados por GitHub (sin bloqueo del navegador) ---- */
+function applyFirms(D){if(!D||!D.f||!D.f.l)return;const list=D.f.l.map(x=>({lat:x[0],lon:x[1],dk:x[2],sat:x[3],conf:x[4],frp:x[5],t:new Date(x[6])}));
+  HOT=Object.assign(HOT||{},{err:false,n:list.length,near:list.filter(x=>x.dk<=12).length,list,t:Date.parse(String(D.f.t).replace(' ','T'))||Date.now()});
+  hotLayer.clearLayers();list.forEach(x=>L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:'<div class="hmk"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(hotLayer).bindPopup(`<b>Foco de calor · ${esc(x.sat)}</b><br>${esc(fDate(x.t))}<br>A ${fmt(x.dk,1)} km del parque principal<br>Confianza: ${esc(x.conf)} · Potencia: ${fmt(x.frp,1)} MW`));
+  setSrc('firms',list.length?'warn':'ok',`${list.length} focos a menos de 60 km · consulta de las ${String(D.f.t).slice(11,16)}`);renderHot()}
+
 /* ================= Ciclo de actualización ================= */
 let period=+store.get('chia-every',60),left=period,paused=false,busy=false;$('#every').value=String(period);
 let FLASH=[];function tickerFlash(m){FLASH.unshift([m,Date.now()]);FLASH=FLASH.filter(f=>Date.now()-f[1]<600000).slice(0,4)}
@@ -1449,8 +1462,7 @@ async function refresh(){if(busy)return;busy=true;$('#status').classList.remove(
 
     loadFire().then(()=>{last=st;safeRender()}).catch(e=>{const c=store.get('chia-fire-ultimo',null);if(c&&c.days&&!FIRE.ok){FIRE=c;renderFire();setSrc('fire','warn','sin respuesta · último dato '+fDate(new Date(c.t)))}else setSrc('fire','bad','sin respuesta')}),
     loadAQ().catch(()=>{}),
-    loadCams().catch(()=>{camOK=null;renderCams()}),
-    ((!HOT.t||Date.now()-HOT.t>600000)?loadHot().then(()=>loadEonet().catch(()=>{})).catch(()=>{setSrc('firms','bad','sin respuesta');HOT.err=true;HOT.t=Date.now();renderHot()}):Promise.resolve())];
+    (window.SAT_DATA&&SAT_DATA.f?loadEonet().catch(()=>{}):(!HOT.t||Date.now()-HOT.t>600000)?loadHot().then(()=>loadEonet().catch(()=>{})).catch(()=>{setSrc('firms','warn','sin respuesta directa');HOT.err=true;HOT.t=Date.now();renderHot()}):Promise.resolve())];
   await Promise.all(jobs);last=st;try{render(st)}catch(e){console.error(e)}
   const ok=!!st.om&&!st.omStale;$('#status').classList.toggle('err',!ok);if(st.om)markOm(st);
   $('#statusTxt').textContent=(ok?'En vivo':st.om?'Sin conexión · mostrando últimos datos recibidos':'Sin conexión: abre el archivo en Chrome o Edge con internet')+' · actualizado '+fTime(new Date());busy=false;left=period}
