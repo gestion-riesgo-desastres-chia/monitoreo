@@ -1472,32 +1472,40 @@ const wxArrow=(deg,c,sz)=>`<svg width="${sz}" height="${sz}" viewBox="-12 -12 24
 const wxCtl=L.control({position:'bottomleft'});
 wxCtl.onAdd=()=>{const d=L.DomUtil.create('div','wxbox');d.innerHTML='<div class="wxh">Tiempo en vivo · Chía</div><div class="wxb">Cargando…</div>';L.DomEvent.disableClickPropagation(d);return d};
 wxCtl.addTo(map);
-let WX={n:0,last:null};
-async function loadWx(){
+let WX={n:0,last:null,ptsTime:null};
+async function loadWxPts(){
   try{
     const lat=WX_PTS.map(p=>p[1]).join(','),lon=WX_PTS.map(p=>p[2]).join(',');
-    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=America/Bogota&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&_=${Date.now()}`,{cache:'no-store'});
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=America/Bogota&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m`,{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);let j=await r.json();if(!Array.isArray(j))j=[j];
     wxLayer.clearLayers();
     j.forEach((o,k)=>{const c=o.current||{},p=WX_PTS[k];const t=c.temperature_2m,ws=c.wind_speed_10m,wd=c.wind_direction_10m;const col=tCol(t);
       const html=`<div class="wxmk"><div class="wxt" style="background:${col}">${t==null?'–':fmt(t,1)}°</div><div class="wxa">${wd==null?'':wxArrow(wd,'#263238',26)}</div><div class="wxw">${ws==null?'':Math.round(ws)+' km/h'}</div></div>`;
       L.marker([p[1],p[2]],{icon:L.divIcon({className:'',html,iconSize:[64,62],iconAnchor:[32,31]}),zIndexOffset:900}).addTo(wxLayer)
         .bindPopup(`<b>${esc(p[0])}</b><br>Temperatura: ${fmt(t,1)} °C<br>Humedad relativa: ${fmt(c.relative_humidity_2m,0)} %<br>Viento: ${fmt(ws,0)} km/h desde el ${dirTxt(wd)} (${Math.round(wd)}°)<br>Ráfagas: ${fmt(c.wind_gusts_10m,0)} km/h<br><span style="color:#666;font-size:11px">Modelo Open-Meteo · dato de las ${esc(String(c.time||'').slice(11,16))}</span>`)});
-    const c0=j[0].current;WX={n:WX.n+1,last:Date.now(),c:c0};
+    WX.ptsTime=String(j[0].current.time).slice(11,16);
+  }catch(e){}
+}
+async function loadWx(){
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WX_PTS[0][1]}&longitude=${WX_PTS[0][2]}&timezone=America/Bogota&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&_=${Date.now()}`,{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);let j=await r.json();if(!Array.isArray(j))j=[j];
+    const c0=j[0].current;WX.n++;WX.last=Date.now();WX.c=c0;
     const sat=(window.SAT_DATA&&SAT_DATA.env)||[];const sv=sat.find(e=>/viento/i.test(e[0]));
     $('.wxbox .wxb').innerHTML=`<div class="wxrow"><span class="wxbig" style="color:${tCol(c0.temperature_2m)}">${fmt(c0.temperature_2m,1)} °C</span><span class="wxdir">${wxArrow(c0.wind_direction_10m,'#1F4E79',34)}</span></div>
       <div>Viento <b>${Math.round(c0.wind_speed_10m)} km/h</b> desde el <b>${dirTxt(c0.wind_direction_10m)}</b> · ráfagas ${Math.round(c0.wind_gusts_10m)} km/h</div>
       <div>Humedad relativa <b>${fmt(c0.relative_humidity_2m,0)} %</b></div>
       ${sv?`<div class="wxs">Sensor SAT: ${esc(sv[1])}</div>`:''}
       <details class="wxd"><summary>¿Cómo leerlo?</summary><div class="wxf">La flecha indica hacia dónde sopla el viento (y hacia dónde avanzaría un fuego). Consulta cada minuto · modelo actualizado cada 15 min (dato de las ${esc(String(c0.time).slice(11,16))}).</div></details>`;
-    if(typeof loadHeat==='function'&&HEAT_READY&&String(c0.time).slice(11,16)!==HEAT.time)loadHeat();
+    const tt=String(c0.time).slice(11,16);if(tt!==WX.ptsTime)loadWxPts();
+    if(typeof loadHeat==='function'&&HEAT_READY&&tt!==HEAT.time)loadHeat();
     if(typeof setSrc==='function')setSrc('wx','ok',`Tiempo en vivo sobre el mapa · ${String(c0.time).slice(11,16)}`);
   }catch(e){const b=$('.wxbox .wxb');if(b&&!WX.last)b.textContent='Sin conexión con Open-Meteo; se reintenta en 1 minuto.';else if(b)b.insertAdjacentHTML('beforeend','<div class="wxs" style="color:#B71C1C">Último intento sin conexión; se reintenta en 1 minuto.</div>')}
 }
 loadWx();setInterval(loadWx,60000);
 
 /* ================= Mapa de calor: temperatura del aire en vivo y temperatura de superficie satelital ================= */
-const HEAT_BB=[4.800,-74.130,4.935,-73.985],HN=10;
+const HEAT_BB=[4.800,-74.130,4.935,-73.985],HN=8;
 const HEAT_POLY=(()=>{try{const f=(window.FIRE_ZONES_EMBED.features||[]).find(f=>(f.properties||{}).kind==='area');return f.geometry.coordinates[0][0]}catch(e){return null}})();
 map.createPane('heatPane');map.getPane('heatPane').style.zIndex=450;map.getPane('heatPane').style.pointerEvents='none';
 const heatLayer=L.layerGroup().addTo(map);
@@ -1513,14 +1521,17 @@ async function loadHeat(){
     if(!r.ok)throw new Error(r.status);const j=await r.json();
     const T=j.map(o=>o.current.temperature_2m);const mn=Math.min(...T),mx=Math.max(...T),span=Math.max(2,mx-mn),lo0=(mn+mx)/2-span/2;
     const W=240,H=Math.round(240*(HEAT_BB[2]-HEAT_BB[0])/(HEAT_BB[3]-HEAT_BB[1])),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const img=g.createImageData(W,H);
+    const F=new Float32Array(W*H);
     for(let y=0;y<H;y++){const fi=(H-1-y)/(H-1)*(HN-1),i0=Math.min(HN-2,Math.floor(fi)),di=fi-i0;
       for(let x=0;x<W;x++){const fj=x/(W-1)*(HN-1),j0=Math.min(HN-2,Math.floor(fj)),dj=fj-j0;
-        const v=T[i0*HN+j0]*(1-di)*(1-dj)+T[i0*HN+j0+1]*(1-di)*dj+T[(i0+1)*HN+j0]*di*(1-dj)+T[(i0+1)*HN+j0+1]*di*dj;
-        const q=Math.floor((v-lo0)/0.5)*0.5+0.25,c=hCol(q/span),k=(y*W+x)*4;img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255}}
+        F[y*W+x]=T[i0*HN+j0]*(1-di)*(1-dj)+T[i0*HN+j0+1]*(1-di)*dj+T[(i0+1)*HN+j0]*di*(1-dj)+T[(i0+1)*HN+j0+1]*di*dj}}
+    const R=10,tmp=new Float32Array(W*H);for(let p=0;p<3;p++){for(let y=0;y<H;y++)for(let x=0;x<W;x++){let a=0,n=0;for(let d=-R;d<=R;d++){const xx=x+d;if(xx>=0&&xx<W){a+=F[y*W+xx];n++}}tmp[y*W+x]=a/n}
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){let a=0,n=0;for(let d=-R;d<=R;d++){const yy=y+d;if(yy>=0&&yy<H){a+=tmp[yy*W+x];n++}}F[y*W+x]=a/n}}
+    for(let k=0;k<W*H;k++){const v=F[k],q=Math.floor((v-lo0)/0.5)*0.5+0.25,c=hCol(q/span);img.data[4*k]=c[0];img.data[4*k+1]=c[1];img.data[4*k+2]=c[2];img.data[4*k+3]=255}
     g.putImageData(img,0,0);
     if(HEAT_POLY){const m=document.createElement('canvas');m.width=W;m.height=H;const mg=m.getContext('2d');mg.beginPath();HEAT_POLY.forEach(([lon,lat],k)=>{const px=(lon-HEAT_BB[1])/(HEAT_BB[3]-HEAT_BB[1])*W,py=(HEAT_BB[2]-lat)/(HEAT_BB[2]-HEAT_BB[0])*H;k?mg.lineTo(px,py):mg.moveTo(px,py)});mg.closePath();mg.fillStyle='#000';mg.fill();g.globalCompositeOperation='destination-in';g.drawImage(m,0,0)}
     heatLayer.clearLayers();
-    L.imageOverlay(cv.toDataURL('image/png'),[[HEAT_BB[0],HEAT_BB[1]],[HEAT_BB[2],HEAT_BB[3]]],{opacity:.6,pane:'heatPane',interactive:false}).addTo(heatLayer);
+    L.imageOverlay(cv.toDataURL('image/png'),[[HEAT_BB[0],HEAT_BB[1]],[HEAT_BB[2],HEAT_BB[3]]],{opacity:.5,pane:'heatPane',interactive:false}).addTo(heatLayer);
     let k=T.indexOf(mx);if(HEAT_POLY){const inside=(lat,lon)=>{let c=false;for(let a=0,b=HEAT_POLY.length-1;a<HEAT_POLY.length;b=a++){const[xa,ya]=HEAT_POLY[a],[xb,yb]=HEAT_POLY[b];if((ya>lat)!==(yb>lat)&&lon<(xb-xa)*(lat-ya)/(yb-ya)+xa)c=!c}return c};let best=-1e9;T.forEach((v,q)=>{if(v>best&&inside(+la[q],+lo[q])){best=v;k=q}})}
     L.marker([+la[k],+lo[k]],{icon:L.divIcon({className:'',html:`<div class="hotlbl">▲ Más calor ${fmt(T[k],1)}°</div>`,iconSize:[110,20],iconAnchor:[55,10]}),zIndexOffset:800,interactive:false}).addTo(heatLayer);
     HEAT={busy:true,t:Date.now(),min:mn,max:mx,lo:lo0,span,time:String(j[0].current.time).slice(11,16)};renderHeatLegend();
@@ -1531,7 +1542,7 @@ function renderHeatLegend(){const b=document.querySelector('.wxbox');if(!b)retur
   if(!map.hasLayer(heatLayer)){el.innerHTML='';return}
   if(HEAT.min==null){el.innerHTML=HEAT.err?'<div class="wxs">Mapa de calor sin conexión; se reintenta.</div>':'';return}
   const stops=HPAL.map(p=>`rgb(${p[1].join(',')}) ${p[0]*100}%`).join(',');
-  el.innerHTML=`<div class="wxh" style="margin-top:6px">Mapa de calor · aire a 2 m</div><div class="hbar" style="background:linear-gradient(90deg,${stops})"></div><div class="hlab"><span>${fmt(HEAT.lo,1)}°</span><span>${fmt(HEAT.lo+HEAT.span/2,1)}°</span><span>${fmt(HEAT.lo+HEAT.span,1)}°</span></div><div class="wxs">Rojo = zonas más calientes ahora (franjas de 0,5 °C). Dato de las ${esc(HEAT.time)} · revisado ${fTime(new Date(HEAT.chk||HEAT.t))}</div><details class="wxd"><summary>Fuente</summary><div class="wxf">Modelo Open-Meteo ajustado al relieve (90 m) en 100 puntos del municipio. Se revisa cada minuto y se redibuja apenas el modelo publica un dato nuevo (cada 15 min). Refleja sobre todo la altura: los cerros son más frescos que el valle.</div></details>`}
+  el.innerHTML=`<div class="wxh" style="margin-top:6px">Mapa de calor · aire a 2 m</div><div class="hbar" style="background:linear-gradient(90deg,${stops})"></div><div class="hlab"><span>${fmt(HEAT.lo,1)}°</span><span>${fmt(HEAT.lo+HEAT.span/2,1)}°</span><span>${fmt(HEAT.lo+HEAT.span,1)}°</span></div><div class="wxs">Rojo = zonas más calientes ahora (franjas de 0,5 °C). Dato de las ${esc(HEAT.time)} · revisado ${fTime(new Date(HEAT.chk||HEAT.t))}</div><details class="wxd"><summary>Fuente</summary><div class="wxf">Modelo Open-Meteo ajustado al relieve (90 m) en 64 puntos del municipio. Se revisa cada minuto y se redibuja apenas el modelo publica un dato nuevo (cada 15 min). Refleja sobre todo la altura: los cerros son más frescos que el valle.</div></details>`}
 map.on('overlayadd overlayremove',renderHeatLegend);
 loadHeat();setInterval(()=>{HEAT.chk=Date.now();renderHeatLegend()},60000);
 
