@@ -541,6 +541,10 @@ footer{padding:24px 0 36px}
 .wxmk .wxa{height:26px;margin-top:1px}
 .wxmk .wxw{font:700 10px system-ui,Arial;color:#263238;background:rgba(255,255,255,.88);border-radius:6px;padding:0 4px}
 @media(max-width:640px){.wxbox{width:180px}.wxbox .wxbig{font-size:21px}}
+.wxbox .hbar{height:9px;border-radius:5px;margin-top:3px}
+.wxbox .hlab{display:flex;justify-content:space-between;font-size:10.5px;color:#455A64}
+.hotlbl{background:#B71C1C;color:#fff;font:700 11px system-ui,Arial;border-radius:8px;padding:1px 6px;border:1.5px solid #fff;white-space:nowrap;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.lstpx{image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -1484,10 +1488,76 @@ async function loadWx(){
       <div>Humedad relativa <b>${fmt(c0.relative_humidity_2m,0)} %</b></div>
       ${sv?`<div class="wxs">Sensor SAT: ${esc(sv[1])}</div>`:''}
       <div class="wxf">La flecha indica hacia dónde sopla el viento (y hacia dónde avanzaría un fuego). Consulta cada minuto · modelo actualizado cada 15 min (dato de las ${esc(String(c0.time).slice(11,16))}).</div>`;
+    if(typeof loadHeat==='function'&&HEAT_READY&&String(c0.time).slice(11,16)!==HEAT.time)loadHeat();
     if(typeof setSrc==='function')setSrc('wx','ok',`Tiempo en vivo sobre el mapa · ${String(c0.time).slice(11,16)}`);
   }catch(e){const b=$('.wxbox .wxb');if(b&&!WX.last)b.textContent='Sin conexión con Open-Meteo; se reintenta en 1 minuto.';else if(b)b.insertAdjacentHTML('beforeend','<div class="wxs" style="color:#B71C1C">Último intento sin conexión; se reintenta en 1 minuto.</div>')}
 }
 loadWx();setInterval(loadWx,60000);
+
+/* ================= Mapa de calor: temperatura del aire en vivo y temperatura de superficie satelital ================= */
+const HEAT_BB=[4.800,-74.130,4.935,-73.985],HN=10;
+const HEAT_POLY=(()=>{try{const f=(window.FIRE_ZONES_EMBED.features||[]).find(f=>(f.properties||{}).kind==='area');return f.geometry.coordinates[0][0]}catch(e){return null}})();
+map.createPane('heatPane');map.getPane('heatPane').style.zIndex=350;map.getPane('heatPane').style.pointerEvents='none';
+const heatLayer=L.layerGroup().addTo(map);
+if(window.LAYCTL)LAYCTL.addOverlay(heatLayer,'Mapa de calor · temperatura del aire');
+const HPAL=[[0,[33,102,172]],[.2,[67,170,139]],[.4,[166,217,106]],[.55,[254,224,139]],[.7,[253,174,97]],[.85,[244,109,67]],[1,[183,28,28]]];
+const hCol=v=>{v=Math.max(0,Math.min(1,v));for(let i=1;i<HPAL.length;i++)if(v<=HPAL[i][0]){const[a,ca]=HPAL[i-1],[b,cb]=HPAL[i];const f=(v-a)/(b-a);return ca.map((c,k)=>Math.round(c+(cb[k]-c)*f))}return HPAL[HPAL.length-1][1]};
+let HEAT={t:null,min:null,max:null,time:null};var HEAT_READY=true;
+async function loadHeat(){
+  if(HEAT.busy)return;HEAT.busy=true;
+  try{
+    const la=[],lo=[];for(let i=0;i<HN;i++)for(let j=0;j<HN;j++){la.push((HEAT_BB[0]+i*(HEAT_BB[2]-HEAT_BB[0])/(HN-1)).toFixed(4));lo.push((HEAT_BB[1]+j*(HEAT_BB[3]-HEAT_BB[1])/(HN-1)).toFixed(4))}
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=America/Bogota&current=temperature_2m`,{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);const j=await r.json();
+    const T=j.map(o=>o.current.temperature_2m);const mn=Math.min(...T),mx=Math.max(...T),span=Math.max(2,mx-mn),lo0=(mn+mx)/2-span/2;
+    const W=240,H=Math.round(240*(HEAT_BB[2]-HEAT_BB[0])/(HEAT_BB[3]-HEAT_BB[1])),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const img=g.createImageData(W,H);
+    for(let y=0;y<H;y++){const fi=(H-1-y)/(H-1)*(HN-1),i0=Math.min(HN-2,Math.floor(fi)),di=fi-i0;
+      for(let x=0;x<W;x++){const fj=x/(W-1)*(HN-1),j0=Math.min(HN-2,Math.floor(fj)),dj=fj-j0;
+        const v=T[i0*HN+j0]*(1-di)*(1-dj)+T[i0*HN+j0+1]*(1-di)*dj+T[(i0+1)*HN+j0]*di*(1-dj)+T[(i0+1)*HN+j0+1]*di*dj;
+        const c=hCol((v-lo0)/span),k=(y*W+x)*4;img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255}}
+    g.putImageData(img,0,0);
+    if(HEAT_POLY){const m=document.createElement('canvas');m.width=W;m.height=H;const mg=m.getContext('2d');mg.beginPath();HEAT_POLY.forEach(([lon,lat],k)=>{const px=(lon-HEAT_BB[1])/(HEAT_BB[3]-HEAT_BB[1])*W,py=(HEAT_BB[2]-lat)/(HEAT_BB[2]-HEAT_BB[0])*H;k?mg.lineTo(px,py):mg.moveTo(px,py)});mg.closePath();mg.fillStyle='#000';mg.fill();g.globalCompositeOperation='destination-in';g.drawImage(m,0,0)}
+    heatLayer.clearLayers();
+    L.imageOverlay(cv.toDataURL('image/png'),[[HEAT_BB[0],HEAT_BB[1]],[HEAT_BB[2],HEAT_BB[3]]],{opacity:.5,pane:'heatPane',interactive:false}).addTo(heatLayer);
+    let k=T.indexOf(mx);if(HEAT_POLY){const inside=(lat,lon)=>{let c=false;for(let a=0,b=HEAT_POLY.length-1;a<HEAT_POLY.length;b=a++){const[xa,ya]=HEAT_POLY[a],[xb,yb]=HEAT_POLY[b];if((ya>lat)!==(yb>lat)&&lon<(xb-xa)*(lat-ya)/(yb-ya)+xa)c=!c}return c};let best=-1e9;T.forEach((v,q)=>{if(v>best&&inside(+la[q],+lo[q])){best=v;k=q}})}
+    L.marker([+la[k],+lo[k]],{icon:L.divIcon({className:'',html:`<div class="hotlbl">▲ Más calor ${fmt(T[k],1)}°</div>`,iconSize:[110,20],iconAnchor:[55,10]}),zIndexOffset:800,interactive:false}).addTo(heatLayer);
+    HEAT={busy:true,t:Date.now(),min:mn,max:mx,lo:lo0,span,time:String(j[0].current.time).slice(11,16)};renderHeatLegend();
+  }catch(e){HEAT.err=true;renderHeatLegend()}
+  HEAT.busy=false;
+}
+function renderHeatLegend(){const b=document.querySelector('.wxbox');if(!b)return;let el=b.querySelector('.wxheat');if(!el){el=document.createElement('div');el.className='wxheat';b.appendChild(el)}
+  if(!map.hasLayer(heatLayer)){el.innerHTML='';return}
+  if(HEAT.min==null){el.innerHTML=HEAT.err?'<div class="wxs">Mapa de calor sin conexión; se reintenta.</div>':'';return}
+  const stops=HPAL.map(p=>`rgb(${p[1].join(',')}) ${p[0]*100}%`).join(',');
+  el.innerHTML=`<div class="wxh" style="margin-top:6px">Mapa de calor · aire a 2 m</div><div class="hbar" style="background:linear-gradient(90deg,${stops})"></div><div class="hlab"><span>${fmt(HEAT.lo,1)}°</span><span>${fmt(HEAT.lo+HEAT.span/2,1)}°</span><span>${fmt(HEAT.lo+HEAT.span,1)}°</span></div><div class="wxf">Rojo = zonas más calientes ahora. Modelo Open-Meteo ajustado al relieve (90 m), dato de las ${esc(HEAT.time)}. Se revisa cada minuto y se redibuja apenas el modelo publica un dato nuevo (cada 15 min); revisado ${fTime(new Date(HEAT.chk||HEAT.t))}.</div>`}
+map.on('overlayadd overlayremove',renderHeatLegend);
+loadHeat();setInterval(()=>{HEAT.chk=Date.now();renderHeatLegend()},60000);
+
+/* Temperatura de superficie medida por satélite (VIIRS NOAA-20, compuesto de 8 días, ~1 km), recoloreada con la misma escala de calor */
+const lstLayer=L.layerGroup();
+if(window.LAYCTL)LAYCTL.addOverlay(lstLayer,'Temperatura de superficie (satélite, 8 días)');
+const LST={date:null,state:'load',lo:10,hi:40};
+function lstLegend(){const b=document.querySelector('.wxbox');if(!b)return;let el=b.querySelector('.wxlst');if(!el){el=document.createElement('div');el.className='wxlst';b.appendChild(el)}
+  if(!map.hasLayer(lstLayer)){el.innerHTML='';return}
+  const stops=HPAL.map(p=>`rgb(${p[1].join(',')}) ${p[0]*100}%`).join(',');
+  el.innerHTML=LST.state==='ok'?`<div class="wxh" style="margin-top:6px">Superficie medida por satélite</div><div class="hbar" style="background:linear-gradient(90deg,${stops})"></div><div class="hlab"><span>${LST.lo}°</span><span>${(LST.lo+LST.hi)/2}°</span><span>${LST.hi}°</span></div><div class="wxf">Temperatura del suelo, pastos y techos (no del aire) medida por VIIRS NOAA-20, compuesto de 8 días desde el ${esc(LST.date)}, píxel de ~1 km. Sin color: zonas nubladas.</div>`:LST.state==='load'?'<div class="wxs">Cargando imagen satelital…</div>':'<div class="wxs">No hay imagen satelital reciente disponible.</div>'}
+map.on('overlayadd overlayremove',lstLegend);
+(async()=>{try{
+  const G='https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_L3_Land_Surface_Temp_8Day_Day/default/',TZ=7,TX=37,TY=62;
+  const cmx=await (await fetch('https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_Land_Surface_Temp.xml')).text();
+  const CM={};[...cmx.matchAll(/<ColorMapEntry[^>]*>/g)].forEach(m=>{const e=m[0],rgb=(e.match(/rgb="([^"]+)"/)||[])[1],v=e.match(/value="\[([\d.]+),([\d.]+)/);if(rgb&&v)CM[rgb]=(+v[1]+ +v[2])/2-273.15});
+  const imgs=[];let lastSize=null;
+  for(let d=0;d<56&&imgs.length<2;d++){const s=new Date(Date.now()-d*864e5).toISOString().slice(0,10);
+    const r=await fetch(`${G}${s}/GoogleMapsCompatible_Level7/${TZ}/${TY}/${TX}.png`);if(!r.ok)continue;
+    const b=await r.blob();if(b.size===lastSize)continue;lastSize=b.size;imgs.push([s,await createImageBitmap(b)]);if(!LST.date)LST.date=s;d+=7}
+  if(!imgs.length)throw new Error('sin imagen');
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');const out=g.createImageData(256,256);
+  imgs.slice().reverse().forEach(([s,bm])=>{const c2=document.createElement('canvas');c2.width=c2.height=256;const g2=c2.getContext('2d');g2.drawImage(bm,0,0);const d=g2.getImageData(0,0,256,256).data;
+    for(let k=0;k<d.length;k+=4){if(!d[k+3])continue;const T=CM[d[k]+','+d[k+1]+','+d[k+2]];if(T==null)continue;const c=hCol((T-LST.lo)/(LST.hi-LST.lo));out.data[k]=c[0];out.data[k+1]=c[1];out.data[k+2]=c[2];out.data[k+3]=255}});
+  g.putImageData(out,0,0);
+  const t2lat=y=>{const n=Math.PI-2*Math.PI*y/2**TZ;return 180/Math.PI*Math.atan(Math.sinh(n))},t2lon=x=>x/2**TZ*360-180;
+  L.imageOverlay(cv.toDataURL('image/png'),[[t2lat(TY+1),t2lon(TX)],[t2lat(TY),t2lon(TX+1)]],{opacity:.6,pane:'heatPane',className:'lstpx',interactive:false,attribution:'NASA GIBS · VIIRS LST'}).addTo(lstLayer);
+  LST.state='ok'}catch(e){LST.state='err'}lstLegend()})();
 
 /* ================= Ciclo de actualización ================= */
 let period=+store.get('chia-every',60),left=period,paused=false,busy=false;$('#every').value=String(period);
