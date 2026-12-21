@@ -90,7 +90,7 @@ def metno():
     """Respaldo del modelo: MET Norway (Instituto Meteorológico de Noruega), hora actual en el centro de Chía."""
     j = json.loads(get("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=4.862&lon=-74.058"))
     now = dt.datetime.now(dt.timezone.utc)
-    ts = [x for x in j["properties"]["timeseries"] if dt.datetime.fromisoformat(x["time"].replace("Z", "+00:00")) <= now + dt.timedelta(minutes=30)]
+    ts = [x for x in j["properties"]["timeseries"] if dt.datetime.fromisoformat(x["time"].replace("Z", "+00:00")) <= now]
     x = (ts or j["properties"]["timeseries"])[-1] if ts else j["properties"]["timeseries"][0]
     d = x["data"]["instant"]["details"]
     t = dt.datetime.fromisoformat(x["time"].replace("Z", "+00:00")).astimezone(TZ).strftime("%Y-%m-%dT%H:%M")
