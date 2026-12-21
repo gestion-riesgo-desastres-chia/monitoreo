@@ -68,6 +68,24 @@ def osm_static():
                   open("osm.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print("osm ok")
 
+WX_PTS = [("Centro", 4.862, -74.058), ("Norte", 4.900, -74.055), ("Sur", 4.835, -74.050),
+          ("Oriente (cerros)", 4.870, -74.022), ("Occidente (cerros)", 4.875, -74.092)]
+
+def wx():
+    """Temperatura y viento actuales (Open-Meteo) en 5 puntos de Chía, consultados desde el servidor
+    para que el tablero tenga datos aunque una conexión agote su cuota diaria."""
+    lat = ",".join(str(p[1]) for p in WX_PTS); lon = ",".join(str(p[2]) for p in WX_PTS)
+    u = ("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+         "&timezone=America/Bogota&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m")
+    j = json.loads(get(u))
+    if isinstance(j, dict): j = [j]
+    pts = []
+    for p, o in zip(WX_PTS, j):
+        c = o.get("current", {})
+        pts.append([p[0], p[1], p[2], o.get("elevation"), c.get("temperature_2m"), c.get("relative_humidity_2m"),
+                    c.get("wind_speed_10m"), c.get("wind_direction_10m"), c.get("wind_gusts_10m")])
+    return {"t": j[0]["current"]["time"], "p": pts}
+
 def main():
     now = dt.datetime.now(TZ)
     home = get(B + "camarasrios/?_=" + str(int(now.timestamp())))
@@ -148,6 +166,8 @@ def main():
     data = {"g": now.strftime("%Y-%m-%d %H:%M:%S"), "e": est, "env": env, "n": nodos, "h": hist, "pub": 1}
     f = firms(now)
     if f: data["f"] = f
+    try: data["wx"] = wx()
+    except Exception as e: print("wx", e)
     open("datos_sat.js", "w", encoding="utf-8").write(
         "/* Datos públicos del SAT Chía para MONITOREO METEOROLÓGICO CHÍA. Se actualiza solo cada 15 minutos. */\nwindow.SAT_DATA=" +
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
