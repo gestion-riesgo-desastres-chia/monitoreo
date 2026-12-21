@@ -19,5 +19,6 @@ jobs:
         run: |
           git config user.name "Monitoreo Chía (automático)"
           git config user.email "actions@users.noreply.github.com"
-          git add datos_sat.js osm.json 2>/dev/null || git add datos_sat.js
+          git add datos_sat.js
+          git add osm.json om_cache.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Datos SAT $(TZ=America/Bogota date '+%Y-%m-%d %H:%M')" && git push)
