@@ -1519,10 +1519,10 @@ async function loadWx(force){
     if(typeof renderHeat==='function'&&HEAT_READY&&tt!==HEAT.time)renderHeat(c0);
     if(typeof setSrc==='function')setSrc('wx','ok',`Tiempo en vivo sobre el mapa · ${String(c0.time).slice(11,16)}`);
   }catch(e){const b=$('.wxbox .wxb');const lim=String(e.message)==='429';
-    const msg=lim?'Open-Meteo alcanzó el límite diario de consultas para esta conexión. Se muestran los últimos datos guardados y se reintenta en unos minutos.':'Sin conexión con Open-Meteo; se reintenta en 2 minutos.';
+    const msg=lim?'Open-Meteo alcanzó el límite diario de consultas para esta conexión. Se muestran los últimos datos guardados; se reintenta en unos minutos (el servicio se restablece a las 7:00 p. m., hora de Colombia).':'Sin conexión con Open-Meteo; se reintenta en 2 minutos.';
     let c=null;try{c=JSON.parse(localStorage.getItem('chia-wx-ultimo')||'null')}catch(_){}
     if(b&&!WX.last&&c){WX.last=Date.now();b.innerHTML=`<div class="wxrow"><span class="wxbig" style="color:${tCol(c.temperature_2m)}">${fmt(c.temperature_2m,1)} °C</span><span class="wxdir">${wxArrow(c.wind_direction_10m,'#1F4E79',34)}</span></div><div>Viento <b>${Math.round(c.wind_speed_10m)} km/h</b> desde el <b>${dirTxt(c.wind_direction_10m)}</b></div><div>Humedad relativa <b>${fmt(c.relative_humidity_2m,0)} %</b></div><div class="wxs" style="color:#B71C1C">Último dato guardado: ${esc(String(c.time).replace('T',' '))}. ${msg}</div>`;if(typeof renderHeat==='function'&&HEAT.min==null)renderHeat(c)}
-    else if(b&&!WX.last)b.textContent=msg;
+    else if(b&&!WX.last)b.textContent=lim?'Open-Meteo alcanzó el límite diario de consultas para esta conexión y aún no hay datos guardados en este equipo. Se reintenta en unos minutos; el servicio se restablece a las 7:00 p. m. (hora de Colombia).':msg;
     else if(b&&!b.querySelector('.wxerr'))b.insertAdjacentHTML('beforeend',`<div class="wxs wxerr" style="color:#B71C1C">${msg}</div>`);
     if(typeof setSrc==='function')setSrc('wx',lim?'warn':'bad',lim?'límite diario de Open-Meteo':'sin respuesta')}
 }
