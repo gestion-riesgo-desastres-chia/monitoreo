@@ -113,6 +113,29 @@ def metar():
         return {"st": icao, "n": nombre, "t": t, "T": T, "HR": hr, "wd": wd, "ws": kt(x.get("wspd")), "g": kt(x.get("wgst")), "raw": x.get("rawOb", "")}
     return None
 
+def omd():
+    """Serie diaria (36 días atrás + 3 de pronóstico) y condición actual para el boletín diario,
+    consultada desde el servidor para que el boletín no dependa de la cuota de la oficina."""
+    u = ("https://api.open-meteo.com/v1/forecast?latitude=4.8617&longitude=-74.0583&timezone=America/Bogota"
+         "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,cloud_cover"
+         "&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,relative_humidity_2m_min,wind_gusts_10m_max,et0_fao_evapotranspiration,precipitation_probability_max"
+         "&past_days=36&forecast_days=3")
+    j = json.loads(get(u)); D = j["daily"]; c = j["current"]; hoy = c["time"][:10]
+    r1 = lambda v: None if v is None else round(v, 1)
+    obs, fc = [], []
+    for i, t in enumerate(D["time"]):
+        if t < hoy:
+            obs.append([t, r1(D["precipitation_sum"][i]), r1(D["temperature_2m_max"][i]), r1(D["temperature_2m_min"][i]),
+                        D["relative_humidity_2m_min"][i], None if D["wind_gusts_10m_max"][i] is None else round(D["wind_gusts_10m_max"][i]),
+                        r1(D["et0_fao_evapotranspiration"][i])])
+        else:
+            fc.append([t, r1(D["temperature_2m_max"][i]), r1(D["temperature_2m_min"][i]), D["relative_humidity_2m_min"][i],
+                       r1(D["precipitation_sum"][i]), D["precipitation_probability_max"][i],
+                       None if D["wind_gusts_10m_max"][i] is None else round(D["wind_gusts_10m_max"][i])])
+    return {"fecha": hoy, "corte": c["time"][11:16] + " HLC", "elev": j.get("elevation"),
+            "actual": {"t": c["temperature_2m"], "hr": c["relative_humidity_2m"], "v": c["wind_speed_10m"], "raf": c["wind_gusts_10m"], "nub": c["cloud_cover"]},
+            "obs": obs[-35:], "fc": fc[:3]}
+
 def main():
     now = dt.datetime.now(TZ)
     home = get(B + "camarasrios/?_=" + str(int(now.timestamp())))
@@ -198,6 +221,8 @@ def main():
         print("wx", e)
         try: data["wx"] = metno()
         except Exception as e2: print("metno", e2)
+    try: data["omd"] = omd()
+    except Exception as e: print("omd", e)
     try:
         o = metar()
         if o: data["obs"] = o
