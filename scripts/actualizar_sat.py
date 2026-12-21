@@ -86,6 +86,33 @@ def wx():
                     c.get("wind_speed_10m"), c.get("wind_direction_10m"), c.get("wind_gusts_10m")])
     return {"t": j[0]["current"]["time"], "p": pts}
 
+def metno():
+    """Respaldo del modelo: MET Norway (Instituto Meteorológico de Noruega), hora actual en el centro de Chía."""
+    j = json.loads(get("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=4.862&lon=-74.058"))
+    now = dt.datetime.now(dt.timezone.utc)
+    ts = [x for x in j["properties"]["timeseries"] if dt.datetime.fromisoformat(x["time"].replace("Z", "+00:00")) <= now + dt.timedelta(minutes=30)]
+    x = (ts or j["properties"]["timeseries"])[-1] if ts else j["properties"]["timeseries"][0]
+    d = x["data"]["instant"]["details"]
+    t = dt.datetime.fromisoformat(x["time"].replace("Z", "+00:00")).astimezone(TZ).strftime("%Y-%m-%dT%H:%M")
+    return {"t": t, "src": "metno", "p": [["Centro", 4.862, -74.058, j["geometry"]["coordinates"][2], d.get("air_temperature"),
+             d.get("relative_humidity"), round(d.get("wind_speed", 0) * 3.6, 1), d.get("wind_from_direction"), None]]}
+
+def metar():
+    """Observación oficial del aeropuerto de Guaymaral (SKGY, límite sur de Chía); si no hay, El Dorado (SKBO)."""
+    raw = get("https://aviationweather.gov/api/data/metar?ids=SKGY,SKBO&format=json&hours=3")
+    rows = json.loads(raw)
+    for icao, nombre in (("SKGY", "Aeropuerto Guaymaral (Aerocivil)"), ("SKBO", "Aeropuerto El Dorado (Aerocivil)")):
+        r = [x for x in rows if x.get("icaoId") == icao and x.get("temp") is not None]
+        if not r: continue
+        r.sort(key=lambda x: x.get("obsTime", 0)); x = r[-1]
+        T, Td = x.get("temp"), x.get("dewp")
+        hr = round(100 * math.exp(17.625 * Td / (243.04 + Td)) / math.exp(17.625 * T / (243.04 + T))) if Td is not None else None
+        kt = lambda v: None if v is None or isinstance(v, str) else round(v * 1.852)
+        wd = x.get("wdir"); wd = None if isinstance(wd, str) else wd
+        t = dt.datetime.fromtimestamp(x["obsTime"], dt.timezone.utc).astimezone(TZ).strftime("%Y-%m-%dT%H:%M")
+        return {"st": icao, "n": nombre, "t": t, "T": T, "HR": hr, "wd": wd, "ws": kt(x.get("wspd")), "g": kt(x.get("wgst")), "raw": x.get("rawOb", "")}
+    return None
+
 def main():
     now = dt.datetime.now(TZ)
     home = get(B + "camarasrios/?_=" + str(int(now.timestamp())))
@@ -167,7 +194,14 @@ def main():
     f = firms(now)
     if f: data["f"] = f
     try: data["wx"] = wx()
-    except Exception as e: print("wx", e)
+    except Exception as e:
+        print("wx", e)
+        try: data["wx"] = metno()
+        except Exception as e2: print("metno", e2)
+    try:
+        o = metar()
+        if o: data["obs"] = o
+    except Exception as e: print("metar", e)
     open("datos_sat.js", "w", encoding="utf-8").write(
         "/* Datos públicos del SAT Chía para MONITOREO METEOROLÓGICO CHÍA. Se actualiza solo cada 15 minutos. */\nwindow.SAT_DATA=" +
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
