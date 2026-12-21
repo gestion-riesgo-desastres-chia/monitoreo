@@ -1628,6 +1628,18 @@ map.on('overlayadd overlayremove',lstLegend);
 function omTTL(fn,min){let t=0,v,has=false,eT=0,eV;return async function(...a){if(has&&(Date.now()-t<min*60000||document.hidden))return v;if(eT&&Date.now()-eT<5*60000)throw eV;try{const r=await fn.apply(this,a);v=r;has=true;t=Date.now();eT=0;return r}catch(e){eT=Date.now();eV=e;throw e}}}
 try{loadOM=omTTL(loadOM,10);loadFire=omTTL(loadFire,30);loadAQ=omTTL(loadAQ,60)}catch(e){console.warn('omTTL',e)}
 
+/* Respaldo de lluvia, índice de incendio y calidad del aire: si Open-Meteo no responde desde esta conexión,
+   se usa la misma consulta hecha por el servidor del tablero (om_cache.json, se renueva cada hora aprox.). */
+const OM_CACHE_URL='https://gestion-riesgo-desastres-chia.github.io/monitoreo/om_cache.json';
+let OMC={d:null,t:0};
+const omKind=u=>!/open-meteo\.com/.test(u)?null:/air-quality/.test(u)?'aq':/vapour_pressure_deficit/.test(u)?'fire':/minutely_15/.test(u)?'om':null;
+async function omCache(){if(OMC.d&&Date.now()-OMC.t<5*60000)return OMC.d;
+  const r=await fetch(OM_CACHE_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('sin copia');OMC={d:await r.json(),t:Date.now()};return OMC.d}
+try{const _gj=getJSON;getJSON=async function(url,opt,ms){const k=omKind(url);if(!k)return _gj(url,opt,ms);
+  try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+  catch(e){try{const c=await omCache();if(c&&c[k]&&Date.now()-Date.parse(c.t)<4*3600e3){if(typeof setSrc==='function'&&k!=='aq')setSrc(k==='om'?'om':'fire','ok','copia del servidor · '+String(c.t).slice(11,16));return c[k]}}catch(_){}
+    return _gj(url,opt,ms)}}}catch(e){console.warn('omCache',e)}
+
 /* ================= Ciclo de actualización ================= */
 let period=+store.get('chia-every',60),left=period,paused=false,busy=false;$('#every').value=String(period);
 let FLASH=[];function tickerFlash(m){FLASH.unshift([m,Date.now()]);FLASH=FLASH.filter(f=>Date.now()-f[1]<600000).slice(0,4)}
