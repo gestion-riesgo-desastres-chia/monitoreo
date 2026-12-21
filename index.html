@@ -1500,7 +1500,7 @@ async function loadSrvWx(){
   return SRV.wx}
 async function loadMetNo(){
   const j=await (await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=4.862&lon=-74.058')).json();
-  const now=Date.now();const ts=j.properties.timeseries.filter(x=>Date.parse(x.time)<=now+30*60000);const x=ts.length?ts[ts.length-1]:j.properties.timeseries[0];const d=x.data.instant.details;
+  const now=Date.now();const ts=j.properties.timeseries.filter(x=>Date.parse(x.time)<=now);const x=ts.length?ts[ts.length-1]:j.properties.timeseries[0];const d=x.data.instant.details;
   const lt=new Date(Date.parse(x.time)-5*3600000).toISOString().slice(0,16);
   return{time:lt,temperature_2m:d.air_temperature,relative_humidity_2m:d.relative_humidity,wind_speed_10m:Math.round(d.wind_speed*36)/10,wind_direction_10m:d.wind_from_direction,wind_gusts_10m:null,elev:j.geometry.coordinates[2],src:'MET Norway'}}
 const srvC0=w=>{const p=w.p[0];return{time:w.t,temperature_2m:p[4],relative_humidity_2m:p[5],wind_speed_10m:p[6],wind_direction_10m:p[7],wind_gusts_10m:p[8],elev:p[3]}};
@@ -1544,7 +1544,7 @@ async function loadWx(force){
     applyWx(c0,'om');loadSrvWx().then(()=>{if(WX.c)drawWxBox(WX.c)});
     if(String(c0.time).slice(11,16)!==WX.ptsTime)loadWxPts();
   }catch(e){
-    try{const m=await loadMetNo();if(m&&m.temperature_2m!=null){await loadSrvWx();applyWx(m,'metno');return}}catch(_){}
+    try{const m=await loadMetNo();if(m&&m.temperature_2m!=null){const w=await loadSrvWx();applyWx(m,'metno');if(w&&String(w.t).slice(11,16)!==WX.ptsTime){drawWxMarkers(w.p.map(p=>[p[0],p[1],p[2],p[4],p[5],p[6],p[7],p[8],w.t]));WX.ptsTime=String(w.t).slice(11,16)}return}}catch(_){}
     const w=await loadSrvWx();let c=w?srvC0(w):null;if(c&&w.src==='metno')c.src='MET Norway';
     let k=null;try{k=JSON.parse(localStorage.getItem('chia-wx-ultimo')||'null')}catch(_){}
     if(k&&(!c||k.time>c.time))c=k;
