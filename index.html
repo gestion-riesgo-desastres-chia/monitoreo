@@ -1488,43 +1488,60 @@ const wxArrow=(deg,c,sz)=>`<svg width="${sz}" height="${sz}" viewBox="-12 -12 24
 const wxCtl=L.control({position:'bottomleft'});
 wxCtl.onAdd=()=>{const d=L.DomUtil.create('div','wxbox');d.innerHTML='<div class="wxh">Tiempo en vivo · Chía</div><div class="wxb">Cargando…</div>';L.DomEvent.disableClickPropagation(d);return d};
 wxCtl.addTo(map);
-let WX={n:0,last:null,ptsTime:null};
+let WX={n:0,last:null,ptsTime:null,src:null};
+const PUB_SAT='https://gestion-riesgo-desastres-chia.github.io/monitoreo/datos_sat.js';
+let SRV={wx:null,t:0};
+/* Respaldo: temperatura y viento que el servidor (GitHub) guarda en datos_sat.js cada vez que actualiza el SAT */
+async function loadSrvWx(){
+  try{if(window.SAT_DATA&&SAT_DATA.wx&&(!SRV.wx||SAT_DATA.wx.t>SRV.wx.t))SRV.wx=SAT_DATA.wx}catch(e){}
+  if(Date.now()-SRV.t<5*60000&&SRV.wx)return SRV.wx;
+  try{const t=await (await fetch(PUB_SAT+'?t='+Date.now(),{cache:'no-store'})).text();const d=JSON.parse(t.split('window.SAT_DATA=')[1].trim().replace(/;\s*$/,''));SRV.t=Date.now();if(d.wx&&(!SRV.wx||d.wx.t>=SRV.wx.t))SRV.wx=d.wx}catch(e){}
+  return SRV.wx}
+const srvC0=w=>{const p=w.p[0];return{time:w.t,temperature_2m:p[4],relative_humidity_2m:p[5],wind_speed_10m:p[6],wind_direction_10m:p[7],wind_gusts_10m:p[8],elev:p[3]}};
+function drawWxMarkers(list){ /* list: [nombre,lat,lon,T,HR,vel,dir,raf,hora] */
+  wxLayer.clearLayers();
+  list.forEach(([nm,lat,lon,t,hr,ws,wd,gu,tm])=>{const col=tCol(t);
+    const html=`<div class="wxmk"><div class="wxt" style="background:${col}">${t==null?'–':fmt(t,1)}°</div><div class="wxa">${wd==null?'':wxArrow(wd,'#263238',26)}</div><div class="wxw">${ws==null?'':Math.round(ws)+' km/h'}</div></div>`;
+    L.marker([lat,lon],{icon:L.divIcon({className:'',html,iconSize:[64,62],iconAnchor:[32,31]}),zIndexOffset:900}).addTo(wxLayer)
+      .bindPopup(`<b>${esc(nm)}</b><br>Temperatura: ${fmt(t,1)} °C<br>Humedad relativa: ${fmt(hr,0)} %<br>Viento: ${fmt(ws,0)} km/h desde el ${dirTxt(wd)} (${Math.round(wd)}°)<br>Ráfagas: ${fmt(gu,0)} km/h<br><span style="color:#666;font-size:11px">Modelo Open-Meteo · dato de las ${esc(String(tm||'').slice(11,16))}</span>`)})}
+function drawWxBox(c0){
+  const sat=(window.SAT_DATA&&SAT_DATA.env)||[];const sv=sat.find(e=>/viento/i.test(e[0]));
+  const b=$('.wxbox .wxb');if(!b)return;
+  b.innerHTML=`<div class="wxrow"><span class="wxbig" style="color:${tCol(c0.temperature_2m)}">${fmt(c0.temperature_2m,1)} °C</span><span class="wxdir">${wxArrow(c0.wind_direction_10m,'#1F4E79',34)}</span></div>
+    <div>Viento <b>${Math.round(c0.wind_speed_10m)} km/h</b> desde el <b>${dirTxt(c0.wind_direction_10m)}</b> · ráfagas ${Math.round(c0.wind_gusts_10m)} km/h</div>
+    <div>Humedad relativa <b>${fmt(c0.relative_humidity_2m,0)} %</b></div>
+    ${sv?`<div class="wxs">Sensor SAT: ${esc(sv[1])}</div>`:''}
+    <div class="wxs">Dato de las ${esc(String(c0.time).slice(11,16))}</div>
+    <details class="wxd"><summary>¿Cómo leerlo?</summary><div class="wxf">La flecha indica hacia dónde sopla el viento (y hacia dónde avanzaría un fuego). Fuente: Open-Meteo, que actualiza sus datos cada 15 minutos; el tablero los revisa cada 2 minutos.</div></details>`}
+function applyWx(c0,src){
+  WX.n++;WX.last=Date.now();WX.c=c0;WX.src=src;drawWxBox(c0);
+  const tt=String(c0.time).slice(11,16);
+  if(typeof renderHeat==='function'&&HEAT_READY&&tt!==HEAT.time)renderHeat(c0);
+  if(typeof setSrc==='function')setSrc('wx','ok',`Tiempo en vivo sobre el mapa · ${tt}`)}
 async function loadWxPts(){
   try{
     const lat=WX_PTS.map(p=>p[1]).join(','),lon=WX_PTS.map(p=>p[2]).join(',');
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=America/Bogota&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m`,{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);let j=await r.json();if(!Array.isArray(j))j=[j];
-    wxLayer.clearLayers();
-    j.forEach((o,k)=>{const c=o.current||{},p=WX_PTS[k];const t=c.temperature_2m,ws=c.wind_speed_10m,wd=c.wind_direction_10m;const col=tCol(t);
-      const html=`<div class="wxmk"><div class="wxt" style="background:${col}">${t==null?'–':fmt(t,1)}°</div><div class="wxa">${wd==null?'':wxArrow(wd,'#263238',26)}</div><div class="wxw">${ws==null?'':Math.round(ws)+' km/h'}</div></div>`;
-      L.marker([p[1],p[2]],{icon:L.divIcon({className:'',html,iconSize:[64,62],iconAnchor:[32,31]}),zIndexOffset:900}).addTo(wxLayer)
-        .bindPopup(`<b>${esc(p[0])}</b><br>Temperatura: ${fmt(t,1)} °C<br>Humedad relativa: ${fmt(c.relative_humidity_2m,0)} %<br>Viento: ${fmt(ws,0)} km/h desde el ${dirTxt(wd)} (${Math.round(wd)}°)<br>Ráfagas: ${fmt(c.wind_gusts_10m,0)} km/h<br><span style="color:#666;font-size:11px">Modelo Open-Meteo · dato de las ${esc(String(c.time||'').slice(11,16))}</span>`)});
+    drawWxMarkers(j.map((o,k)=>{const c=o.current||{},p=WX_PTS[k];return[p[0],p[1],p[2],c.temperature_2m,c.relative_humidity_2m,c.wind_speed_10m,c.wind_direction_10m,c.wind_gusts_10m,c.time]}));
     WX.ptsTime=String(j[0].current.time).slice(11,16);
-  }catch(e){}
+  }catch(e){const w=await loadSrvWx();if(w){drawWxMarkers(w.p.map(p=>[p[0],p[1],p[2],p[4],p[5],p[6],p[7],p[8],w.t]));WX.ptsTime=String(w.t).slice(11,16)}}
 }
 async function loadWx(force){
   if(document.hidden&&!force&&WX.last)return;
   try{
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WX_PTS[0][1]}&longitude=${WX_PTS[0][2]}&timezone=America/Bogota&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&_=${Date.now()}`,{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);let j=await r.json();if(!Array.isArray(j))j=[j];
-    j[0].current.elev=j[0].elevation;try{localStorage.setItem('chia-wx-ultimo',JSON.stringify(j[0].current))}catch(e){}
-    const c0=j[0].current;WX.n++;WX.last=Date.now();WX.c=c0;
-    const sat=(window.SAT_DATA&&SAT_DATA.env)||[];const sv=sat.find(e=>/viento/i.test(e[0]));
-    $('.wxbox .wxb').innerHTML=`<div class="wxrow"><span class="wxbig" style="color:${tCol(c0.temperature_2m)}">${fmt(c0.temperature_2m,1)} °C</span><span class="wxdir">${wxArrow(c0.wind_direction_10m,'#1F4E79',34)}</span></div>
-      <div>Viento <b>${Math.round(c0.wind_speed_10m)} km/h</b> desde el <b>${dirTxt(c0.wind_direction_10m)}</b> · ráfagas ${Math.round(c0.wind_gusts_10m)} km/h</div>
-      <div>Humedad relativa <b>${fmt(c0.relative_humidity_2m,0)} %</b></div>
-      ${sv?`<div class="wxs">Sensor SAT: ${esc(sv[1])}</div>`:''}
-      <details class="wxd"><summary>¿Cómo leerlo?</summary><div class="wxf">La flecha indica hacia dónde sopla el viento (y hacia dónde avanzaría un fuego). Consulta cada 2 minutos (en pausa si la pestaña está oculta) · el modelo se actualiza cada 15 min (dato de las ${esc(String(c0.time).slice(11,16))}).</div></details>`;
-    const tt=String(c0.time).slice(11,16);if(tt!==WX.ptsTime)loadWxPts();
-    if(typeof renderHeat==='function'&&HEAT_READY&&tt!==HEAT.time)renderHeat(c0);
-    if(typeof setSrc==='function')setSrc('wx','ok',`Tiempo en vivo sobre el mapa · ${String(c0.time).slice(11,16)}`);
-  }catch(e){const b=$('.wxbox .wxb');const lim=String(e.message)==='429';
-    const msg=lim?'Open-Meteo alcanzó el límite diario de consultas para esta conexión. Se muestran los últimos datos guardados; se reintenta en unos minutos (el servicio se restablece a las 7:00 p. m., hora de Colombia).':'Sin conexión con Open-Meteo; se reintenta en 2 minutos.';
-    let c=null;try{c=JSON.parse(localStorage.getItem('chia-wx-ultimo')||'null')}catch(_){}
-    if(b&&!WX.last&&c){WX.last=Date.now();b.innerHTML=`<div class="wxrow"><span class="wxbig" style="color:${tCol(c.temperature_2m)}">${fmt(c.temperature_2m,1)} °C</span><span class="wxdir">${wxArrow(c.wind_direction_10m,'#1F4E79',34)}</span></div><div>Viento <b>${Math.round(c.wind_speed_10m)} km/h</b> desde el <b>${dirTxt(c.wind_direction_10m)}</b></div><div>Humedad relativa <b>${fmt(c.relative_humidity_2m,0)} %</b></div><div class="wxs" style="color:#B71C1C">Último dato guardado: ${esc(String(c.time).replace('T',' '))}. ${msg}</div>`;if(typeof renderHeat==='function'&&HEAT.min==null)renderHeat(c)}
-    else if(b&&!WX.last)b.textContent=lim?'Open-Meteo alcanzó el límite diario de consultas para esta conexión y aún no hay datos guardados en este equipo. Se reintenta en unos minutos; el servicio se restablece a las 7:00 p. m. (hora de Colombia).':msg;
-    else if(b&&!b.querySelector('.wxerr'))b.insertAdjacentHTML('beforeend',`<div class="wxs wxerr" style="color:#B71C1C">${msg}</div>`);
-    if(typeof setSrc==='function')setSrc('wx',lim?'warn':'bad',lim?'límite diario de Open-Meteo':'sin respuesta')}
+    const c0=j[0].current;c0.elev=j[0].elevation;try{localStorage.setItem('chia-wx-ultimo',JSON.stringify(c0))}catch(e){}
+    applyWx(c0,'om');
+    if(String(c0.time).slice(11,16)!==WX.ptsTime)loadWxPts();
+  }catch(e){
+    const w=await loadSrvWx();let c=w?srvC0(w):null;
+    let k=null;try{k=JSON.parse(localStorage.getItem('chia-wx-ultimo')||'null')}catch(_){}
+    if(k&&(!c||k.time>c.time))c=k;
+    if(c){if(!WX.c||c.time>=WX.c.time)applyWx(c,'respaldo');if(w&&String(w.t).slice(11,16)!==WX.ptsTime){drawWxMarkers(w.p.map(p=>[p[0],p[1],p[2],p[4],p[5],p[6],p[7],p[8],w.t]));WX.ptsTime=String(w.t).slice(11,16)}}
+    else{const b=$('.wxbox .wxb');if(b&&!WX.last)b.textContent='Cargando temperatura y viento…'}
+  }
 }
 loadWx(true);setInterval(loadWx,120000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WX.last&&Date.now()-WX.last>120000)loadWx(true)});
@@ -1566,7 +1583,7 @@ function renderHeat(c){
 }
 function renderHeatLegend(){const b=document.querySelector('.wxbox');if(!b)return;let el=b.querySelector('.wxheat');if(!el){el=document.createElement('div');el.className='wxheat';b.appendChild(el)}
   if(!map.hasLayer(heatLayer)){el.innerHTML='';return}
-  if(HEAT.min==null){el.innerHTML=HEAT.err?'<div class="wxs">Mapa de calor sin conexión; se reintenta.</div>':'';return}
+  if(HEAT.min==null){el.innerHTML=HEAT.err?'<div class="wxs">Cargando mapa de calor…</div>':'';return}
   const stops=HPAL.map(p=>`rgb(${p[1].join(',')}) ${p[0]*100}%`).join(',');
   el.innerHTML=`<div class="wxh" style="margin-top:6px">Mapa de calor · aire a 2 m</div><div class="hbar" style="background:linear-gradient(90deg,${stops})"></div><div class="hlab"><span>${fmt(HEAT.lo,1)}°</span><span>${fmt(HEAT.lo+HEAT.span/2,1)}°</span><span>${fmt(HEAT.lo+HEAT.span,1)}°</span></div><div class="wxs">Rojo = zonas más calientes ahora (franjas de 0,5 °C). Dato de las ${esc(HEAT.time)} · revisado ${fTime(new Date(HEAT.chk||HEAT.t))}</div><details class="wxd"><summary>Fuente</summary><div class="wxf">Temperatura de Open-Meteo en el centro de Chía, distribuida sobre el relieve (modelo digital de 90 m) con el gradiente térmico estándar de 6,5 °C por cada 1.000 m. Se redibuja cuando llega un dato nuevo (cada 15 min). Muestra sobre todo el efecto de la altura: los cerros son más frescos que el valle.</div></details>`}
 map.on('overlayadd overlayremove',renderHeatLegend);
