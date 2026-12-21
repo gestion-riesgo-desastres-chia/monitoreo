@@ -136,6 +136,31 @@ def omd():
             "actual": {"t": c["temperature_2m"], "hr": c["relative_humidity_2m"], "v": c["wind_speed_10m"], "raf": c["wind_gusts_10m"], "nub": c["cloud_cover"]},
             "obs": obs[-35:], "fc": fc[:3]}
 
+def om_cache(now):
+    """Copia de las mismas consultas de Open-Meteo que hace el tablero (lluvia, índice de incendio y calidad
+    del aire). El tablero la usa si Open-Meteo no responde desde la conexión de quien lo mira."""
+    from urllib.parse import urlencode
+    lat = ",".join(["4.8617", "4.9167", "4.9186", "5.0256"]); lon = ",".join(["-74.0583", "-74.0939", "-74.0275", "-73.995"])
+    U = {
+      "om": "https://api.open-meteo.com/v1/forecast?" + urlencode({"latitude": lat, "longitude": lon,
+            "current": "temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,cloud_cover,wind_speed_10m",
+            "minutely_15": "precipitation", "past_minutely_15": "8", "forecast_minutely_15": "8",
+            "hourly": "precipitation,precipitation_probability", "past_days": "3", "forecast_days": "2", "timezone": "America/Bogota"}),
+      "fire": "https://api.open-meteo.com/v1/forecast?" + urlencode({"latitude": "4.8617", "longitude": "-74.0583",
+            "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m",
+            "hourly": "vapour_pressure_deficit,soil_moisture_0_to_1cm",
+            "daily": "precipitation_sum,temperature_2m_max,relative_humidity_2m_min,wind_speed_10m_max,et0_fao_evapotranspiration,uv_index_max",
+            "past_days": "31", "forecast_days": "7", "timezone": "America/Bogota"}),
+      "aq": "https://air-quality-api.open-meteo.com/v1/air-quality?" + urlencode({"latitude": "4.8617", "longitude": "-74.0583",
+            "current": "pm2_5,pm10,us_aqi", "timezone": "America/Bogota"}),
+    }
+    out = {"t": now.strftime("%Y-%m-%dT%H:%M:%S-05:00")}
+    for k, u in U.items():
+        try: out[k] = json.loads(get(u))
+        except Exception as e: print("om_cache", k, e)
+    if len(out) > 1:
+        open("om_cache.json", "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+
 def main():
     now = dt.datetime.now(TZ)
     home = get(B + "camarasrios/?_=" + str(int(now.timestamp())))
@@ -222,6 +247,8 @@ def main():
         try: data["wx"] = metno()
         except Exception as e2: print("metno", e2)
     try: data["omd"] = omd()
+    except Exception as e: print("omd", e)
+    try: om_cache(now)
     except Exception as e: print("omd", e)
     try:
         o = metar()
