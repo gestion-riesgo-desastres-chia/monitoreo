@@ -574,6 +574,8 @@ footer{padding:24px 0 36px}
 .nfmk{display:flex;align-items:center;gap:3px;white-space:nowrap;font:700 11px system-ui,Arial;color:#fff}.nfmk span{font-size:16px;filter:drop-shadow(0 0 3px #000)}.nfmk b{background:rgba(120,20,20,.85);padding:1px 5px;border-radius:6px}
 .nfmk.on span{animation:nfp 1.2s infinite}@keyframes nfp{50%{transform:scale(1.35)}}
 .nfrep{display:flex;align-items:center;gap:3px;white-space:nowrap;font:700 11px system-ui,Arial;color:#111}.nfrep span{font-size:17px}.nfrep b{background:#fff;padding:1px 5px;border-radius:6px;border:2px solid var(--c)}.nfrep i{background:var(--c);font-style:normal;padding:1px 5px;border-radius:6px;font-size:10px;text-transform:uppercase}
+.nfs{opacity:.75;font-size:11px}.nfs a{color:inherit}.nfpr{padding:2px 8px!important;font-size:11px!important;margin-left:4px}
+.nfhist{margin-top:8px}.nfhist summary{cursor:pointer;font-size:13px;opacity:.85}.nfi.hist{opacity:.85}
 </style>
 </head>
 <body>
@@ -1658,7 +1660,7 @@ const brg=(a,b,c,d)=>{const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Ma
 const nearMuni=(la,lo)=>MUNIS_C.reduce((m,x)=>{const d=kmC(la,lo,x[1],x[2]);return d<m[1]?[x[0],d]:m},['',1e9])[0];
 const nfLayer=L.layerGroup().addTo(map);
 if(window.LAYCTL)LAYCTL.addOverlay(nfLayer,'Incendios cercanos (reportes y satélite)');
-let NF={rep:[],cl:[],t:0};
+let NF={rep:[],all:[],hist:[],cl:[],t:0};
 function nfClusters(){
   const raw=((window.SAT_DATA&&SAT_DATA.f&&SAT_DATA.f.l)||[]).map(x=>({lat:x[0],lon:x[1],dk:x[2],sat:x[3],frp:x[5]||0,t:Date.parse(x[6])})).filter(x=>Date.now()-x.t<48*3600e3);
   const cl=[];raw.forEach(p=>{let c=cl.find(c=>c.p.some(q=>kmC(p.lat,p.lon,q.lat,q.lon)<=3));if(c)c.p.push(p);else cl.push({p:[p]})});
@@ -1671,8 +1673,26 @@ function smokeTo(c){const w=WX&&WX.c;if(!w||w.wind_direction_10m==null)return nu
 const nfAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
 const ESTC={activo:'#E0322B','en control':'#F2811D',controlado:'#F5BE14',liquidado:'#43A047'};
 async function loadNF(){
-  try{const r=await fetch(EMERG_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();NF.rep=(j.e||[]).filter(e=>e.estado!=='liquidado'||Date.now()-Date.parse(e.act||e.inicio)<48*3600e3);NF.rt=j.t}}catch(e){}
+  try{const r=await fetch(EMERG_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();NF.all=(j.e||[]).slice().sort((x,y)=>String(y.act||y.inicio).localeCompare(String(x.act||x.inicio)));NF.rep=NF.all.filter(e=>e.estado!=='liquidado');NF.hist=NF.all.filter(e=>e.estado==='liquidado');NF.rt=j.t}}catch(e){}
   NF.cl=nfClusters();NF.t=Date.now();renderNF()}
+
+const nfT=x=>String(x||'').replace('T',' ').slice(0,16);
+function nfCard(e,k,hist){const col=ESTC[e.estado]||'#E0322B';const d=e.lat!=null?kmC(4.862,-74.058,e.lat,e.lon):null;
+  const av=(e.avance||[]).slice().reverse();
+  return`<div class="nfi${hist?' hist':''}" style="--c:${col}"><div class="nfh"><b>${esc(e.municipio)}</b>${e.lugar?' · '+esc(e.lugar):''}<span class="nfst">${esc(e.estado)}</span></div>
+    <div class="nfm">${d!=null?fmt(d,1)+' km al '+dirTxt(brg(4.862,-74.058,e.lat,e.lon))+' de Chía · ':''}${e.ha!=null?fmt(e.ha,1)+' ha afectadas · ':''}inicio ${esc(nfT(e.inicio).slice(5))}${e.atienden?' · atienden: '+esc(e.atienden):''}</div>
+    <ol class="nfav">${(hist?av.slice(0,3):av).map(a=>`<li><time>${esc(nfT(a[0]).slice(5))}</time>${esc(a[1])}${a[2]?` <span class="nfs">— ${a[3]?`<a href="${esc(a[3])}" target="_blank" rel="noopener">${esc(a[2])}</a>`:esc(a[2])}</span>`:''}</li>`).join('')}</ol>
+    <div class="nfsrc">Fuente principal: ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.fuente||'enlace')}</a>`:esc(e.fuente||'Oficina de Gestión del Riesgo de Chía')} · <button class="ctl nfpr" type="button" data-k="${esc(e.id||'')}">Descargar reporte</button></div></div>`}
+function nfReport(id){const e=(NF.all||[]).find(x=>x.id===id);if(!e)return;const logo=(document.querySelector('.logo-badge img')||{}).src||'';
+  const rows=(e.avance||[]).map(a=>`<tr><td>${esc(nfT(a[0]))}</td><td>${esc(a[1])}</td><td>${a[3]?`<a href="${esc(a[3])}">${esc(a[2]||'enlace')}</a>`:esc(a[2]||'')}</td></tr>`).join('');
+  const w=window.open('','_blank');if(!w)return;w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte incendio ${esc(e.municipio)}</title><style>body{font:14px Arial,sans-serif;margin:32px;color:#222}h1{font-size:20px;color:#1F4E79;margin:0}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid #ccc;padding:6px;vertical-align:top;font-size:13px}th{background:#1F4E79;color:#fff;text-align:left}.hd{display:flex;gap:14px;align-items:center;border-bottom:3px solid #1F4E79;padding-bottom:10px;margin-bottom:14px}.k{margin:4px 0}.ft{margin-top:18px;font-size:11px;color:#666}</style></head><body>
+   <div class="hd">${logo?`<img src="${logo}" width="70">`:''}<div><h1>Reporte de seguimiento · Incendio forestal en ${esc(e.municipio)}</h1><div>Oficina de Gestión del Riesgo de Desastres · Chía, Cundinamarca</div></div></div>
+   <div class="k"><b>Lugar:</b> ${esc(e.lugar||'—')} · <b>Estado:</b> ${esc(e.estado)} · <b>Área afectada:</b> ${e.ha!=null?fmt(e.ha,1)+' ha':'por confirmar'}</div>
+   <div class="k"><b>Inicio:</b> ${esc(nfT(e.inicio))} · <b>Última actualización:</b> ${esc(nfT(e.act||(e.avance||[]).slice(-1)[0]?.[0]))}${e.atienden?' · <b>Atienden:</b> '+esc(e.atienden):''}</div>
+   <table><tr><th style="width:130px">Fecha y hora</th><th>Avance y atención</th><th style="width:180px">Fuente oficial</th></tr>${rows}</table>
+   <p class="ft">Información recopilada de fuentes oficiales (organismos de socorro, Gobernación de Cundinamarca, UNGRD y alcaldías). Generado ${esc(new Date().toLocaleString('es-CO'))} desde https://gestion-riesgo-desastres-chia.github.io/monitoreo/</p>
+   <script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close()}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.nfpr');if(b)nfReport(b.dataset.k)});
 function renderNF(){
   nfLayer.clearLayers();
   NF.cl.forEach(c=>{const hot=Date.now()-c.last<24*3600e3;
@@ -1680,24 +1700,19 @@ function renderNF(){
      .bindPopup(`<b>Focos de calor cerca de ${esc(c.mun)}</b><br>${c.p.length} detecciones en 48 h (${c.n24} en las últimas 24 h) · ${c.trend}<br>A ${fmt(c.d,1)} km al ${dirTxt(c.b)} de Chía<br>Última detección: ${esc(fDate(new Date(c.last)))} (${nfAgo(c.last)})<br>Potencia radiativa total: ${fmt(c.frp,1)} MW<br><span style="color:#666;font-size:11px">NASA FIRMS · VIIRS. La ubicación tiene un margen de ~375 m.</span>`);
     if(c.p.length>=3){const pts=c.p.map(p=>[p.lat,p.lon]);L.polygon(hull(pts),{color:'#E0322B',weight:1.5,fillOpacity:.15,dashArray:'4 3'}).addTo(nfLayer)}
     c.p.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:4,color:'#fff',weight:1,fillColor:Date.now()-p.t<24*3600e3?'#E0322B':'#FFA000',fillOpacity:.95}).addTo(nfLayer))});
-  NF.rep.forEach(e=>{if(e.lat==null)return;const col=ESTC[e.estado]||'#E0322B';
+  (NF.rep||[]).forEach(e=>{if(e.lat==null)return;const col=ESTC[e.estado]||'#E0322B';
     L.marker([e.lat,e.lon],{icon:L.divIcon({className:'',html:`<div class="nfrep" style="--c:${col}"><span>🚒</span><b>${esc(e.municipio)}</b><i>${esc(e.estado)}</i></div>`,iconSize:[120,30],iconAnchor:[15,15]}),zIndexOffset:1000}).addTo(nfLayer)
      .bindPopup(`<b>${esc(e.municipio)}${e.lugar?' · '+esc(e.lugar):''}</b><br>Estado: <b style="color:${col}">${esc(e.estado)}</b>${e.ha!=null?' · '+fmt(e.ha,1)+' ha':''}<br>${(e.avance||[]).slice(-5).map(a=>`<small>${esc(String(a[0]).replace('T',' ').slice(5,16))}</small> ${esc(a[1])}`).join('<br>')}<br><span style="color:#666;font-size:11px">Fuente: ${esc(e.fuente||'Oficina de Gestión del Riesgo')}</span>`)});
   let box=document.getElementById('nfBox');
   if(!box){const w=document.querySelector('#mapa .map-wrap');if(!w)return;box=document.createElement('div');box.className='box rv in nfwrap';box.id='nfBox';w.after(box)}
-  const reps=NF.rep.length?NF.rep.map(e=>{const col=ESTC[e.estado]||'#E0322B';const d=e.lat!=null?kmC(4.862,-74.058,e.lat,e.lon):null;
-      return`<div class="nfi" style="--c:${col}"><div class="nfh"><b>${esc(e.municipio)}</b>${e.lugar?' · '+esc(e.lugar):''}<span class="nfst">${esc(e.estado)}</span></div>
-      <div class="nfm">${d!=null?fmt(d,1)+' km al '+dirTxt(brg(4.862,-74.058,e.lat,e.lon))+' de Chía · ':''}${e.ha!=null?fmt(e.ha,1)+' ha afectadas · ':''}inicio ${esc(String(e.inicio||'').replace('T',' ').slice(5,16))}</div>
-      <ol class="nfav">${(e.avance||[]).slice().reverse().map(a=>`<li><time>${esc(String(a[0]).replace('T',' ').slice(5,16))}</time>${esc(a[1])}</li>`).join('')}</ol>
-      <div class="nfsrc">Fuente: ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.fuente||'enlace')}</a>`:esc(e.fuente||'Oficina de Gestión del Riesgo de Chía')}</div></div>`}).join('')
-    :'<p class="nfe">No hay emergencias por incendio reportadas en este momento en los municipios vecinos.</p>';
+  const reps=NF.rep.length?NF.rep.map((e,k)=>nfCard(e,k)).join('')    :'<p class="nfe">No hay emergencias por incendio reportadas en este momento en los municipios vecinos.</p>';
   const cls=NF.cl.length?NF.cl.map(c=>{const sm=smokeTo(c);return`<div class="nfc${Date.now()-c.last<24*3600e3?' on':''}"><b>${esc(c.mun)}</b> · ${fmt(c.d,1)} km al ${dirTxt(c.b)}<br><small>${c.p.length} detecciones (48 h) · ${c.trend} · última ${nfAgo(c.last)}${sm?' · <span style="color:#E0322B">el viento lleva el humo hacia Chía</span>':''}</small></div>`}).join('')
     :'<p class="nfe">Sin focos de calor a menos de 60 km en las últimas 48 horas.</p>';
   const nx=(()=>{const h=new Date(Date.now()-5*3600e3).getUTCHours();return h<13?'hoy hacia la 1:30 p. m.':h<14?'en curso (hacia la 1:30 p. m.)':'mañana hacia la 1:30 p. m.'})();
   box.innerHTML=`<h3>Incendios cerca de Chía · seguimiento</h3>
-   <div class="nfgrid"><div><h4>Reportes oficiales de emergencia</h4>${reps}</div>
+   <div class="nfgrid"><div><h4>Reportes oficiales de emergencia${NF.rt?` <small style="text-transform:none;opacity:.7">· revisado ${esc(nfT(NF.rt).slice(5))}</small>`:''}</h4>${reps}${(NF.hist||[]).length?`<details class="nfhist"><summary>Historial de emergencias atendidas (${NF.hist.length})</summary>${NF.hist.map((e,k)=>nfCard(e,k,true)).join('')}</details>`:''}</div>
    <div><h4>Detecciones satelitales (NASA FIRMS, 48 h)</h4>${cls}<p class="nfn">Los satélites VIIRS pasan sobre Chía unas dos veces al día (madrugada y hacia la 1:30 p. m.); un incendio que empezó después del último paso todavía no aparece. Próximo paso diurno: ${nx}. Los datos de la NASA llegan unas 3 horas después de cada paso. Rojo: últimas 24 h · naranja: 24 a 48 h · línea punteada: área aproximada con focos.</p></div></div>
-   <div class="src">Fuentes: reportes de la Oficina de Gestión del Riesgo de Chía con base en Bomberos de Cundinamarca, UNGRD y alcaldías · <a href="https://firms.modaps.eosdis.nasa.gov/map/#d:48hrs;@-73.98,4.88,11.0z" target="_blank" rel="noopener">NASA FIRMS</a> · actualizado ${fTime(new Date(NF.t))}</div>`}
+   <div class="src">Fuentes: reportes oficiales (Bomberos de Cundinamarca, Gobernación de Cundinamarca y UAEGRD, UNGRD, Dirección Nacional de Bomberos y alcaldías), recopilados cada hora por la Oficina de Gestión del Riesgo de Chía; los reportes no se borran · <a href="https://firms.modaps.eosdis.nasa.gov/map/#d:48hrs;@-73.98,4.88,11.0z" target="_blank" rel="noopener">NASA FIRMS</a> · actualizado ${fTime(new Date(NF.t))}</div>`}
 function hull(P){P=P.slice().sort((a,b)=>a[1]-b[1]||a[0]-b[0]);const cr=(o,a,b)=>(a[1]-o[1])*(b[0]-o[0])-(a[0]-o[0])*(b[1]-o[1]);const lo=[],up=[];
   for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
   for(const p of P.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
