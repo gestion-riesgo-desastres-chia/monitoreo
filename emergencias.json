@@ -1,18 +1,18 @@
 {
- "t": "2026-12-24T15:42:00-05:00",
+ "t": "2026-12-24T16:45:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
    "id": "sopo-20261224-montana-alpina",
    "municipio": "Sopó",
-   "lugar": "Montaña detrás de la planta de Alpina (vereda sin confirmar)",
+   "lugar": "Vereda Cerro Pionono, montaña detrás de la planta de Alpina",
    "lat": 4.917,
    "lon": -73.933,
    "estado": "en control",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-24T14:11",
+   "act": "2026-12-24T16:20",
    "ha": null,
-   "atienden": "Bomberos de Sopó; apoyo de Bomberos Oficiales de La Calera y Tocancipá en desplazamiento; Policía Nacional y Defensa Civil",
+   "atienden": "45 personas: Bomberos de Sopó, Tocancipá, La Calera y Gachancipá; Ponalsar (Policía); Defensa Civil; autoridades municipales y comunidad",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
    "avance": [
@@ -27,6 +27,12 @@
      "Según el Cuerpo Oficial de Bomberos, el incendio está en control progresivo, con al menos 45 personas en labores de mitigación. La nota ubica el fuego en el sector Cerro Pionono, detrás de la fábrica de Alpina. Hectáreas sin confirmar.",
      "Delegación Departamental de Bomberos de Cundinamarca",
      "https://www.semana.com/nacion/bogota/articulo/incendios-forestales-afectan-a-bogota-y-municipios-cercanos-en-plena-navidad-alcalde-galan-hizo-un-llamado-de-alerta/202650/"
+    ],
+    [
+     "2026-12-24T16:20",
+     "Gestión del Riesgo de Cundinamarca informa que el incendio se presenta en la vereda Cerro Pionono y lo atienden 45 personas, con Bomberos de Sopó, Tocancipá, La Calera y Gachancipá, Ponalsar, Defensa Civil, autoridades municipales y comunidad. Sin reporte oficial de liquidación ni de hectáreas.",
+     "UAEGRD Cundinamarca",
+     "https://www.eltiempo.com/bogota/incendios-forestales-en-bogota-y-cundinamarca-este-jueves-24-de-diciembre-ultimos-reportes-novedades-y-pronunciamientos-sobre-las-emergencias-3611840"
     ]
    ]
   },
