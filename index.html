@@ -564,6 +564,16 @@ footer{padding:24px 0 36px}
 .wxbox .wxd summary{cursor:pointer;color:#1F4E79;font-size:11px;margin-top:4px}
 .wxbox{max-height:60vh;overflow:auto}
 .wxbox .wxobs{margin-top:4px;padding:4px 6px;border-radius:6px;background:#E8F1F8;color:#1F4E79;font-size:11.5px}
+.nfwrap h3{margin:0 0 10px}.nfgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.nfgrid{grid-template-columns:1fr}}
+.nfgrid h4{margin:0 0 8px;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--amber,#F5BE14)}
+.nfi{border-left:4px solid var(--c);background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.nfh{font-size:14px}.nfst{float:right;background:var(--c);color:#111;font-weight:700;font-size:11px;border-radius:10px;padding:1px 8px;text-transform:uppercase}
+.nfm{font-size:12px;opacity:.85;margin:3px 0}.nfav{margin:6px 0 4px 16px;padding:0;font-size:12.5px}.nfav li{margin:2px 0}.nfav time{opacity:.7;margin-right:6px;font-size:11px}
+.nfsrc{font-size:11px;opacity:.7}.nfe{opacity:.8;font-size:13px}.nfn{font-size:11.5px;opacity:.7;margin-top:8px}
+.nfc{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);margin-bottom:6px;border-left:3px solid #FFA000;font-size:13px}.nfc.on{border-left-color:#E0322B}
+.nfmk{display:flex;align-items:center;gap:3px;white-space:nowrap;font:700 11px system-ui,Arial;color:#fff}.nfmk span{font-size:16px;filter:drop-shadow(0 0 3px #000)}.nfmk b{background:rgba(120,20,20,.85);padding:1px 5px;border-radius:6px}
+.nfmk.on span{animation:nfp 1.2s infinite}@keyframes nfp{50%{transform:scale(1.35)}}
+.nfrep{display:flex;align-items:center;gap:3px;white-space:nowrap;font:700 11px system-ui,Arial;color:#111}.nfrep span{font-size:17px}.nfrep b{background:#fff;padding:1px 5px;border-radius:6px;border:2px solid var(--c)}.nfrep i{background:var(--c);font-style:normal;padding:1px 5px;border-radius:6px;font-size:10px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -1472,7 +1482,7 @@ var OSMST=null;async function ovp(q){try{if(!OSMST)OSMST=await (await fetch('htt
   const U=['https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];let err;
   for(const u of U){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),25000);try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.elements)throw new Error('vacío');return j}catch(e){err=e}finally{clearTimeout(t)}}throw err}
 /* ---- focos NASA FIRMS calculados por GitHub (sin bloqueo del navegador) ---- */
-function applyFirms(D){if(!D||!D.f||!D.f.l)return;const list=D.f.l.map(x=>({lat:x[0],lon:x[1],dk:x[2],sat:x[3],conf:x[4],frp:x[5],t:new Date(x[6])}));
+function applyFirms(D){if(!D||!D.f||!D.f.l)return;const list=D.f.l.map(x=>({lat:x[0],lon:x[1],dk:x[2],sat:x[3],conf:x[4],frp:x[5],t:new Date(x[6])})).filter(x=>Date.now()-x.t<864e5);
   HOT=Object.assign(HOT||{},{err:false,n:list.length,near:list.filter(x=>x.dk<=12).length,list,t:Date.parse(String(D.f.t).replace(' ','T'))||Date.now()});
   hotLayer.clearLayers();list.forEach(x=>L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:'<div class="hmk"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(hotLayer).bindPopup(`<b>Foco de calor · ${esc(x.sat)}</b><br>${esc(fDate(x.t))}<br>A ${fmt(x.dk,1)} km del parque principal<br>Confianza: ${esc(x.conf)} · Potencia: ${fmt(x.frp,1)} MW`));
   setSrc('firms',list.length?'warn':'ok',`${list.length} focos a menos de 60 km · consulta de las ${String(D.f.t).slice(11,16)}`);renderHot()}
@@ -1639,6 +1649,60 @@ try{const _gj=getJSON;getJSON=async function(url,opt,ms){const k=omKind(url);if(
   try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
   catch(e){try{const c=await omCache();if(c&&c[k]&&Date.now()-Date.parse(c.t)<4*3600e3){if(typeof setSrc==='function'&&k!=='aq')setSrc(k==='om'?'om':'fire','ok','copia del servidor · '+String(c.t).slice(11,16));return c[k]}}catch(_){}
     return _gj(url,opt,ms)}}}catch(e){console.warn('omCache',e)}
+
+/* ================= Incendios cerca de Chía: reportes oficiales + detecciones satelitales agrupadas ================= */
+const MUNIS_C=[['Chía',4.862,-74.058],['Sopó',4.908,-73.941],['Tocancipá',4.965,-73.913],['Gachancipá',4.991,-73.873],['Guatavita',4.935,-73.833],['Sesquilé',5.045,-73.797],['Guasca',4.866,-73.877],['La Calera',4.721,-73.968],['Cajicá',4.918,-74.028],['Zipaquirá',5.022,-74.006],['Cogua',5.062,-73.979],['Nemocón',5.068,-73.878],['Tabio',4.917,-74.098],['Tenjo',4.872,-74.144],['Cota',4.809,-74.103],['Subachoque',4.927,-74.173],['El Rosal',4.852,-74.262],['Funza',4.716,-74.211],['Mosquera',4.706,-74.230],['Madrid',4.733,-74.264],['Bogotá',4.650,-74.090],['Soacha',4.579,-74.217],['Sibaté',4.491,-74.259],['Suesca',5.104,-73.799],['Chocontá',5.146,-73.685],['Facatativá',4.814,-74.355],['Choachí',4.528,-73.923],['Ubaque',4.484,-73.934],['Tausa',5.196,-73.888],['Sutatausa',5.247,-73.853],['Cucunubá',5.250,-73.766]];
+const EMERG_URL='https://gestion-riesgo-desastres-chia.github.io/monitoreo/emergencias.json';
+const kmC=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*6371*Math.asin(Math.sqrt(x))};
+const brg=(a,b,c,d)=>{const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return(Math.atan2(y,x)/r+360)%360};
+const nearMuni=(la,lo)=>MUNIS_C.reduce((m,x)=>{const d=kmC(la,lo,x[1],x[2]);return d<m[1]?[x[0],d]:m},['',1e9])[0];
+const nfLayer=L.layerGroup().addTo(map);
+if(window.LAYCTL)LAYCTL.addOverlay(nfLayer,'Incendios cercanos (reportes y satélite)');
+let NF={rep:[],cl:[],t:0};
+function nfClusters(){
+  const raw=((window.SAT_DATA&&SAT_DATA.f&&SAT_DATA.f.l)||[]).map(x=>({lat:x[0],lon:x[1],dk:x[2],sat:x[3],frp:x[5]||0,t:Date.parse(x[6])})).filter(x=>Date.now()-x.t<48*3600e3);
+  const cl=[];raw.forEach(p=>{let c=cl.find(c=>c.p.some(q=>kmC(p.lat,p.lon,q.lat,q.lon)<=3));if(c)c.p.push(p);else cl.push({p:[p]})});
+  cl.forEach(c=>{c.lat=c.p.reduce((a,p)=>a+p.lat,0)/c.p.length;c.lon=c.p.reduce((a,p)=>a+p.lon,0)/c.p.length;c.d=kmC(4.862,-74.058,c.lat,c.lon);c.b=brg(4.862,-74.058,c.lat,c.lon);
+    c.mun=nearMuni(c.lat,c.lon);c.last=Math.max(...c.p.map(p=>p.t));c.first=Math.min(...c.p.map(p=>p.t));c.frp=c.p.reduce((a,p)=>a+p.frp,0);
+    c.n24=c.p.filter(p=>Date.now()-p.t<24*3600e3).length;c.nPrev=c.p.length-c.n24;
+    c.trend=c.n24===0?'sin detección en 24 h':c.nPrev===0?'nuevo (últimas 24 h)':c.n24>c.nPrev?'creciendo':c.n24<c.nPrev?'disminuyendo':'estable'});
+  return cl.sort((a,b)=>a.d-b.d)}
+function smokeTo(c){const w=WX&&WX.c;if(!w||w.wind_direction_10m==null)return null;const to=(w.wind_direction_10m+180)%360,toChia=(c.b+180)%360;let dd=Math.abs(to-toChia);dd=Math.min(dd,360-dd);return dd<=45}
+const nfAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
+const ESTC={activo:'#E0322B','en control':'#F2811D',controlado:'#F5BE14',liquidado:'#43A047'};
+async function loadNF(){
+  try{const r=await fetch(EMERG_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();NF.rep=(j.e||[]).filter(e=>e.estado!=='liquidado'||Date.now()-Date.parse(e.act||e.inicio)<48*3600e3);NF.rt=j.t}}catch(e){}
+  NF.cl=nfClusters();NF.t=Date.now();renderNF()}
+function renderNF(){
+  nfLayer.clearLayers();
+  NF.cl.forEach(c=>{const hot=Date.now()-c.last<24*3600e3;
+    L.marker([c.lat,c.lon],{icon:L.divIcon({className:'',html:`<div class="nfmk${hot?' on':''}"><span>🔥</span><b>${esc(c.mun)}</b></div>`,iconSize:[90,26],iconAnchor:[13,13]}),zIndexOffset:950}).addTo(nfLayer)
+     .bindPopup(`<b>Focos de calor cerca de ${esc(c.mun)}</b><br>${c.p.length} detecciones en 48 h (${c.n24} en las últimas 24 h) · ${c.trend}<br>A ${fmt(c.d,1)} km al ${dirTxt(c.b)} de Chía<br>Última detección: ${esc(fDate(new Date(c.last)))} (${nfAgo(c.last)})<br>Potencia radiativa total: ${fmt(c.frp,1)} MW<br><span style="color:#666;font-size:11px">NASA FIRMS · VIIRS. La ubicación tiene un margen de ~375 m.</span>`);
+    if(c.p.length>=3){const pts=c.p.map(p=>[p.lat,p.lon]);L.polygon(hull(pts),{color:'#E0322B',weight:1.5,fillOpacity:.15,dashArray:'4 3'}).addTo(nfLayer)}
+    c.p.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:4,color:'#fff',weight:1,fillColor:Date.now()-p.t<24*3600e3?'#E0322B':'#FFA000',fillOpacity:.95}).addTo(nfLayer))});
+  NF.rep.forEach(e=>{if(e.lat==null)return;const col=ESTC[e.estado]||'#E0322B';
+    L.marker([e.lat,e.lon],{icon:L.divIcon({className:'',html:`<div class="nfrep" style="--c:${col}"><span>🚒</span><b>${esc(e.municipio)}</b><i>${esc(e.estado)}</i></div>`,iconSize:[120,30],iconAnchor:[15,15]}),zIndexOffset:1000}).addTo(nfLayer)
+     .bindPopup(`<b>${esc(e.municipio)}${e.lugar?' · '+esc(e.lugar):''}</b><br>Estado: <b style="color:${col}">${esc(e.estado)}</b>${e.ha!=null?' · '+fmt(e.ha,1)+' ha':''}<br>${(e.avance||[]).slice(-5).map(a=>`<small>${esc(String(a[0]).replace('T',' ').slice(5,16))}</small> ${esc(a[1])}`).join('<br>')}<br><span style="color:#666;font-size:11px">Fuente: ${esc(e.fuente||'Oficina de Gestión del Riesgo')}</span>`)});
+  let box=document.getElementById('nfBox');
+  if(!box){const w=document.querySelector('#mapa .map-wrap');if(!w)return;box=document.createElement('div');box.className='box rv in nfwrap';box.id='nfBox';w.after(box)}
+  const reps=NF.rep.length?NF.rep.map(e=>{const col=ESTC[e.estado]||'#E0322B';const d=e.lat!=null?kmC(4.862,-74.058,e.lat,e.lon):null;
+      return`<div class="nfi" style="--c:${col}"><div class="nfh"><b>${esc(e.municipio)}</b>${e.lugar?' · '+esc(e.lugar):''}<span class="nfst">${esc(e.estado)}</span></div>
+      <div class="nfm">${d!=null?fmt(d,1)+' km al '+dirTxt(brg(4.862,-74.058,e.lat,e.lon))+' de Chía · ':''}${e.ha!=null?fmt(e.ha,1)+' ha afectadas · ':''}inicio ${esc(String(e.inicio||'').replace('T',' ').slice(5,16))}</div>
+      <ol class="nfav">${(e.avance||[]).slice().reverse().map(a=>`<li><time>${esc(String(a[0]).replace('T',' ').slice(5,16))}</time>${esc(a[1])}</li>`).join('')}</ol>
+      <div class="nfsrc">Fuente: ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.fuente||'enlace')}</a>`:esc(e.fuente||'Oficina de Gestión del Riesgo de Chía')}</div></div>`}).join('')
+    :'<p class="nfe">No hay emergencias por incendio reportadas en este momento en los municipios vecinos.</p>';
+  const cls=NF.cl.length?NF.cl.map(c=>{const sm=smokeTo(c);return`<div class="nfc${Date.now()-c.last<24*3600e3?' on':''}"><b>${esc(c.mun)}</b> · ${fmt(c.d,1)} km al ${dirTxt(c.b)}<br><small>${c.p.length} detecciones (48 h) · ${c.trend} · última ${nfAgo(c.last)}${sm?' · <span style="color:#E0322B">el viento lleva el humo hacia Chía</span>':''}</small></div>`}).join('')
+    :'<p class="nfe">Sin focos de calor a menos de 60 km en las últimas 48 horas.</p>';
+  const nx=(()=>{const h=new Date(Date.now()-5*3600e3).getUTCHours();return h<13?'cerca de la 1:30 p. m.':h<14?'en curso (1:30 p. m.)':'cerca de la 1:30 a. m.'})();
+  box.innerHTML=`<h3>Incendios cerca de Chía · seguimiento</h3>
+   <div class="nfgrid"><div><h4>Reportes oficiales de emergencia</h4>${reps}</div>
+   <div><h4>Detecciones satelitales (NASA FIRMS, 48 h)</h4>${cls}<p class="nfn">Los satélites VIIRS pasan sobre Chía unas dos veces al día (madrugada y hacia la 1:30 p. m.); un incendio que empezó después del último paso todavía no aparece. Próximo paso diurno: ${nx}. Rojo: últimas 24 h · naranja: 24 a 48 h · línea punteada: área aproximada con focos.</p></div></div>
+   <div class="src">Fuentes: reportes de la Oficina de Gestión del Riesgo de Chía con base en Bomberos de Cundinamarca, UNGRD y alcaldías · <a href="https://firms.modaps.eosdis.nasa.gov/map/#d:48hrs;@-73.98,4.88,11.0z" target="_blank" rel="noopener">NASA FIRMS</a> · actualizado ${fTime(new Date(NF.t))}</div>`}
+function hull(P){P=P.slice().sort((a,b)=>a[1]-b[1]||a[0]-b[0]);const cr=(o,a,b)=>(a[1]-o[1])*(b[0]-o[0])-(a[0]-o[0])*(b[1]-o[1]);const lo=[],up=[];
+  for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(const p of P.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  return lo.slice(0,-1).concat(up.slice(0,-1))}
+loadNF();setInterval(loadNF,5*60000);
 
 /* ================= Ciclo de actualización ================= */
 let period=+store.get('chia-every',60),left=period,paused=false,busy=false;$('#every').value=String(period);
