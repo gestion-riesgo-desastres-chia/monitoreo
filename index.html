@@ -1710,7 +1710,7 @@ async function hlsFind(key,bb){if(HLS[key]!==undefined)return HLS[key];HLS[key]=
       try{const r=await fetch(gibsUrl(L,dd,bb,96).replace('image/jpeg','image/png'));const b=await r.blob();if(b.size>6000){HLS[key]={L,dd,sat:L.includes('S30')?'Sentinel-2':'Landsat'};renderNF();return HLS[key]}}catch(e){return null}}}
   return null}
 function nfImgs(c,k){const r=0.06,bb=[c.lat-r,c.lon-r,c.lat+r,c.lon+r];const R=0.25,BB=[c.lat-R,c.lon-R,c.lat+R,c.lon+R];
-  const day=new Date(c.last).toISOString().slice(0,10);const key=c.mun+Math.round(c.lat*100)+Math.round(c.lon*100);
+  const avail=new Date(Date.now()-(new Date().getUTCHours()<22?36:12)*3600e3).toISOString().slice(0,10);let day=new Date(c.last).toISOString().slice(0,10);if(day>avail)day=avail;const key=c.mun+Math.round(c.lat*100)+Math.round(c.lon*100);
   const dots=(b)=>c.p.map(p=>{const x=(p.lon-b[1])/(b[3]-b[1])*100,y=(b[2]-p.lat)/(b[2]-b[0])*100;return x<0||x>100||y<0||y>100?'':`<i class="nfdot${Date.now()-p.t<864e5?'':' old'}" style="left:${x}%;top:${y}%"></i>`}).join('');
   const h=HLS[key];if(h===undefined&&k<3)hlsFind(key,bb);
   return`<div class="nfimgs"><figure><div class="nfimg"><img loading="lazy" src="${gibsUrl('VIIRS_NOAA20_CorrectedReflectance_TrueColor,VIIRS_NOAA20_Thermal_Anomalies_375m_All',day,BB,300)}" alt="Imagen satelital VIIRS">${dots(BB)}<i class="nfc0" style="left:${(-74.058-BB[1])/(BB[3]-BB[1])*100}%;top:${(BB[2]-4.862)/(BB[2]-BB[0])*100}%" title="Chía"></i></div><figcaption>VIIRS NOAA-20 · ${esc(day)} · vista de 55 km (humo y nubes)</figcaption></figure>
