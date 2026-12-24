@@ -1693,16 +1693,16 @@ function renderNF(){
     :'<p class="nfe">No hay emergencias por incendio reportadas en este momento en los municipios vecinos.</p>';
   const cls=NF.cl.length?NF.cl.map(c=>{const sm=smokeTo(c);return`<div class="nfc${Date.now()-c.last<24*3600e3?' on':''}"><b>${esc(c.mun)}</b> · ${fmt(c.d,1)} km al ${dirTxt(c.b)}<br><small>${c.p.length} detecciones (48 h) · ${c.trend} · última ${nfAgo(c.last)}${sm?' · <span style="color:#E0322B">el viento lleva el humo hacia Chía</span>':''}</small></div>`}).join('')
     :'<p class="nfe">Sin focos de calor a menos de 60 km en las últimas 48 horas.</p>';
-  const nx=(()=>{const h=new Date(Date.now()-5*3600e3).getUTCHours();return h<13?'cerca de la 1:30 p. m.':h<14?'en curso (1:30 p. m.)':'cerca de la 1:30 a. m.'})();
+  const nx=(()=>{const h=new Date(Date.now()-5*3600e3).getUTCHours();return h<13?'hoy hacia la 1:30 p. m.':h<14?'en curso (hacia la 1:30 p. m.)':'mañana hacia la 1:30 p. m.'})();
   box.innerHTML=`<h3>Incendios cerca de Chía · seguimiento</h3>
    <div class="nfgrid"><div><h4>Reportes oficiales de emergencia</h4>${reps}</div>
-   <div><h4>Detecciones satelitales (NASA FIRMS, 48 h)</h4>${cls}<p class="nfn">Los satélites VIIRS pasan sobre Chía unas dos veces al día (madrugada y hacia la 1:30 p. m.); un incendio que empezó después del último paso todavía no aparece. Próximo paso diurno: ${nx}. Rojo: últimas 24 h · naranja: 24 a 48 h · línea punteada: área aproximada con focos.</p></div></div>
+   <div><h4>Detecciones satelitales (NASA FIRMS, 48 h)</h4>${cls}<p class="nfn">Los satélites VIIRS pasan sobre Chía unas dos veces al día (madrugada y hacia la 1:30 p. m.); un incendio que empezó después del último paso todavía no aparece. Próximo paso diurno: ${nx}. Los datos de la NASA llegan unas 3 horas después de cada paso. Rojo: últimas 24 h · naranja: 24 a 48 h · línea punteada: área aproximada con focos.</p></div></div>
    <div class="src">Fuentes: reportes de la Oficina de Gestión del Riesgo de Chía con base en Bomberos de Cundinamarca, UNGRD y alcaldías · <a href="https://firms.modaps.eosdis.nasa.gov/map/#d:48hrs;@-73.98,4.88,11.0z" target="_blank" rel="noopener">NASA FIRMS</a> · actualizado ${fTime(new Date(NF.t))}</div>`}
 function hull(P){P=P.slice().sort((a,b)=>a[1]-b[1]||a[0]-b[0]);const cr=(o,a,b)=>(a[1]-o[1])*(b[0]-o[0])-(a[0]-o[0])*(b[1]-o[1]);const lo=[],up=[];
   for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
   for(const p of P.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
   return lo.slice(0,-1).concat(up.slice(0,-1))}
-loadNF();setInterval(loadNF,5*60000);
+loadNF();setTimeout(loadNF,8000);setTimeout(loadNF,20000);setInterval(loadNF,3*60000);
 
 /* ================= Ciclo de actualización ================= */
 let period=+store.get('chia-every',60),left=period,paused=false,busy=false;$('#every').value=String(period);
