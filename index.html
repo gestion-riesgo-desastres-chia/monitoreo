@@ -582,6 +582,12 @@ footer{padding:24px 0 36px}
 .nfimgs figcaption{font-size:10.5px;opacity:.7;margin-top:3px}.nfwait{display:flex;align-items:center;justify-content:center;border:1px dashed rgba(255,255,255,.2);border-radius:8px;font-size:11px;opacity:.7;aspect-ratio:1/1;text-align:center;padding:8px}
 .nfdot{position:absolute;width:9px;height:9px;margin:-5px 0 0 -5px;border-radius:50%;background:#FF1744;border:1.5px solid #fff;box-shadow:0 0 6px #FF1744}.nfdot.old{background:#FFA000;box-shadow:none}
 .nfc0{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #4FC3F7;border-radius:2px;background:rgba(79,195,247,.3)}
+.evsat{margin:10px 0 6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)}
+.evh{font-weight:600;font-size:13.5px;margin-bottom:6px}.evh small{font-weight:400;opacity:.65;margin-left:6px}
+.evstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.evstrip figure{margin:0}
+.evstrip figcaption{font-size:11px;opacity:.8;margin-top:3px}
+.evpin{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #F5BE14;box-shadow:0 0 0 2px rgba(0,0,0,.55)}
+.evn{font-size:11px;opacity:.65;margin:6px 0 0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -1771,6 +1777,7 @@ function nfCard(e,k,hist){const col=ESTC[e.estado]||'#E0322B';const d=e.lat!=nul
   return`<div class="nfi${hist?' hist':''}" style="--c:${col}"><div class="nfh"><b>${esc(e.municipio)}</b>${e.lugar?' · '+esc(e.lugar):''}<span class="nfst">${esc(e.estado)}</span></div>
     <div class="nfm">${d!=null?fmt(d,1)+' km al '+dirTxt(brg(4.862,-74.058,e.lat,e.lon))+' de Chía · ':''}${e.ha!=null?fmt(e.ha,1)+' ha afectadas · ':''}inicio ${esc(nfT(e.inicio).slice(5))}${e.atienden?' · atienden: '+esc(e.atienden):''}</div>
     <ol class="nfav">${(hist?av.slice(0,3):av).map(a=>`<li><time>${esc(nfT(a[0]).slice(5))}</time>${esc(a[1])}${a[2]?` <span class="nfs">— ${a[3]?`<a href="${esc(a[3])}" target="_blank" rel="noopener">${esc(a[2])}</a>`:esc(a[2])}</span>`:''}</li>`).join('')}</ol>
+    ${hist?'':evImgs(e)}
     <div class="nfsrc">Fuente principal: ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.fuente||'enlace')}</a>`:esc(e.fuente||'Oficina de Gestión del Riesgo de Chía')} · <button class="ctl nfpr" type="button" data-k="${esc(e.id||'')}">Descargar reporte</button></div></div>`}
 function nfReport(id){const e=(NF.all||[]).find(x=>x.id===id);if(!e)return;const logo=(document.querySelector('.logo-badge img')||{}).src||'';
   const rows=(e.avance||[]).map(a=>`<tr><td>${esc(nfT(a[0]))}</td><td>${esc(a[1])}</td><td>${a[3]?`<a href="${esc(a[3])}">${esc(a[2]||'enlace')}</a>`:esc(a[2]||'')}</td></tr>`).join('');
@@ -1828,6 +1835,38 @@ function hull(P){P=P.slice().sort((a,b)=>a[1]-b[1]||a[0]-b[0]);const cr=(o,a,b)=
   for(const p of P.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
   return lo.slice(0,-1).concat(up.slice(0,-1))}
 loadNF();setTimeout(loadNF,8000);setTimeout(loadNF,20000);setInterval(loadNF,3*60000);
+
+/* Imágenes satelitales del evento reportado: GOES-19 cada 10 min + VIIRS del día (NASA GIBS) */
+const EVI={};
+const evDate=s=>new Date(/[zZ]|[+-]\d\d:\d\d$/.test(s)?s:s+'-05:00');
+const gIso=d=>d.toISOString().slice(0,16)+':00Z';
+const hhmm=d=>d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Bogota'});
+async function gibsOk(L,t,bb){try{const r=await fetch(gibsUrl(L,t,bb,64).replace('image/jpeg','image/png'));if(!r.ok)return false;const b=await r.blob();return b.size>2500}catch(e){return false}}
+async function evScan(e){if(e.lat==null||!e.inicio)return;const id=e.id||e.municipio;const S=EVI[id]||(EVI[id]={g:{},v:null,vt:0,last:null});
+  const R=0.2,bb=[e.lat-R,e.lon-R,e.lat+R,e.lon+R],L='GOES-East_ABI_GeoColor';
+  const t0=evDate(e.inicio);t0.setUTCMinutes(Math.floor(t0.getUTCMinutes()/10)*10,0,0);
+  const offs=[-20,10,30,60,120,240],now=Date.now();let ch=false;
+  for(const o of offs){const d=new Date(t0.getTime()+o*6e4);if(d.getTime()>now-15*6e4)continue;const k=gIso(d);if(S.g[k])continue;if(await gibsOk(L,k,bb)){S.g[k]={d,o};ch=true}}
+  // la más reciente publicada (hasta 3 h atrás)
+  const n=new Date(now);n.setUTCMinutes(Math.floor(n.getUTCMinutes()/10)*10,0,0);
+  for(let i=1;i<=18;i++){const d=new Date(n.getTime()-i*6e5);if(d<t0)break;const k=gIso(d);if(S.last&&S.last.k===k)break;if(await gibsOk(L,k,bb)){if(!S.last||S.last.k!==k){S.last={k,d};ch=true}break}}
+  // VIIRS del día del evento (paso de la tarde, ~13:30 hora local)
+  if(!S.v&&now-S.vt>15*6e4){S.vt=now;const day=new Date(evDate(e.inicio).getTime()-5*3600e3).toISOString().slice(0,10);const r=0.12,b2=[e.lat-r,e.lon-r,e.lat+r,e.lon+r];
+    for(const [sat,s] of [['NOAA-21','NOAA21'],['NOAA-20','NOAA20'],['Suomi NPP','SNPP']]){const Lv=`VIIRS_${s}_CorrectedReflectance_TrueColor`;if(await gibsOk(Lv,day,b2)){S.v={sat,day,url:gibsUrl(`${Lv},VIIRS_${s}_Thermal_Anomalies_375m_All`,day,b2,360),bb:b2};ch=true;break}}}
+  if(ch)try{renderNF()}catch(x){}}
+function evImgs(e){if(e.lat==null||!e.inicio)return'';const S=EVI[e.id||e.municipio];const R=0.2,bb=[e.lat-R,e.lon-R,e.lat+R,e.lon+R];
+  const pin=(b)=>{const x=(e.lon-b[1])/(b[3]-b[1])*100,y=(b[2]-e.lat)/(b[2]-b[0])*100,cx=(-74.058-b[1])/(b[3]-b[1])*100,cy=(b[2]-4.862)/(b[2]-b[0])*100;
+    return`<i class="evpin" style="left:${x}%;top:${y}%"></i>${cx>=0&&cx<=100&&cy>=0&&cy<=100?`<i class="nfc0" style="left:${cx}%;top:${cy}%" title="Chía"></i>`:''}`};
+  const fr=S?Object.entries(S.g).sort((a,b)=>a[1].d-b[1].d):[];
+  if(S&&S.last&&!S.g[S.last.k])fr.push([S.last.k,{d:S.last.d,o:null,last:true}]);
+  const lab=f=>f.last?'Última imagen':f.o<0?'Antes del reporte':f.o<=10?'Al inicio':'+'+(f.o>=60?f.o/60+' h':f.o+' min');
+  const g=fr.map(([k,f])=>`<figure><div class="nfimg"><img loading="lazy" src="${gibsUrl('GOES-East_ABI_GeoColor',k,bb,320)}" alt="GOES-19 ${hhmm(f.d)}">${pin(bb)}</div><figcaption><b>${lab(f)}</b> · ${hhmm(f.d)}</figcaption></figure>`).join('');
+  const v=S&&S.v?`<figure><div class="nfimg"><img loading="lazy" src="${S.v.url}" alt="VIIRS ${esc(S.v.sat)}">${pin(S.v.bb)}</div><figcaption><b>VIIRS ${esc(S.v.sat)}</b> · ${esc(S.v.day)} · 375 m, focos en rojo</figcaption></figure>`:'<figure class="nfwait"><div>Imagen VIIRS de alta resolución del día: la NASA la publica hacia las 5 p. m.</div></figure>';
+  return`<div class="evsat"><div class="evh">Imágenes satelitales del evento <small>GOES-19 cada 10 min · se revisan cada 5 min</small></div>
+    <div class="evstrip">${g||'<figure class="nfwait"><div>Buscando imágenes del satélite GOES-19 de la hora del reporte. La NASA las publica con cerca de 1 hora de retraso.</div></figure>'}${v}</div>
+    <p class="evn">El punto amarillo marca el lugar reportado; el blanco, Chía. Vista de 44 km. El GOES-19 tiene resolución de 1 a 2 km: muestra columnas de humo y nubes, no el borde del fuego.</p></div>`}
+function evLoop(){(NF.rep||[]).forEach(e=>{if(Date.now()-evDate(e.inicio).getTime()<3*864e5)evScan(e)})}
+setTimeout(evLoop,4000);setTimeout(evLoop,25000);setInterval(()=>{if(!document.hidden)evLoop()},5*6e4);
 
 /* ================= Ciclo de actualización ================= */
 let period=+store.get('chia-every',60),left=period,paused=false,busy=false;$('#every').value=String(period);
