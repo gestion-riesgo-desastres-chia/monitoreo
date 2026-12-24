@@ -18,11 +18,12 @@ def txt(s):
 
 
 def firms(now):
-    """Focos de calor NASA FIRMS (últimas 24 h) a menos de 60 km de Chía."""
+    """Focos de calor NASA FIRMS (últimas 48 h, para ver el avance) a menos de 60 km de Chía."""
     lat0, lon0 = 4.8617, -74.0583
-    srcs = [("VIIRS S-NPP", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_America_24h.csv"),
-            ("VIIRS NOAA-20", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_South_America_24h.csv"),
-            ("MODIS", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_South_America_24h.csv")]
+    srcs = [("VIIRS S-NPP", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_America_48h.csv"),
+            ("VIIRS NOAA-20", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_South_America_48h.csv"),
+            ("VIIRS NOAA-21", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-21-viirs-c2/csv/J2_VIIRS_C2_South_America_48h.csv"),
+            ("MODIS", "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_South_America_48h.csv")]
     out, ok = [], 0
     for name, url in srcs:
         try:
