@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T14:41:00-05:00",
+ "t": "2026-12-24T15:42:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -10,7 +10,7 @@
    "lon": -73.933,
    "estado": "en control",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-24T13:27",
+   "act": "2026-12-24T14:11",
    "ha": null,
    "atienden": "Bomberos de Sopó; apoyo de Bomberos Oficiales de La Calera y Tocancipá en desplazamiento; Policía Nacional y Defensa Civil",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
@@ -21,6 +21,12 @@
      "Incendio forestal en una montaña detrás de la fábrica de Alpina. El delegado departamental de Bomberos informa que Bomberos de Sopó atienden y que Bomberos de La Calera y Tocancipá se desplazan; la emergencia está siendo controlada. Hectáreas sin confirmar.",
      "Delegación Departamental de Bomberos de Cundinamarca",
      "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808"
+    ],
+    [
+     "2026-12-24T14:11",
+     "Según el Cuerpo Oficial de Bomberos, el incendio está en control progresivo, con al menos 45 personas en labores de mitigación. La nota ubica el fuego en el sector Cerro Pionono, detrás de la fábrica de Alpina. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.semana.com/nacion/bogota/articulo/incendios-forestales-afectan-a-bogota-y-municipios-cercanos-en-plena-navidad-alcalde-galan-hizo-un-llamado-de-alerta/202650/"
     ]
    ]
   },
