@@ -1,5 +1,56 @@
 {
- "t": "2026-12-24T12:55:00-05:00",
+ "t": "2026-12-24T13:42:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
- "e": []
+ "e": [
+  {
+   "id": "sopo-20261224-montana-alpina",
+   "municipio": "Sopó",
+   "lugar": "Montaña detrás de la planta de Alpina (vereda sin confirmar)",
+   "lat": 4.917,
+   "lon": -73.933,
+   "estado": "en control",
+   "inicio": "2026-12-24T13:27",
+   "act": "2026-12-24T13:27",
+   "ha": null,
+   "atienden": "Bomberos de Sopó; apoyo de Bomberos Oficiales de La Calera y Tocancipá en desplazamiento; Policía Nacional y Defensa Civil",
+   "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
+   "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
+   "avance": [
+    [
+     "2026-12-24T13:27",
+     "Incendio forestal en una montaña detrás de la fábrica de Alpina. El delegado departamental de Bomberos informa que Bomberos de Sopó atienden y que Bomberos de La Calera y Tocancipá se desplazan; la emergencia está siendo controlada. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808"
+    ]
+   ]
+  },
+  {
+   "id": "bogota-20261224-aguas-claras",
+   "municipio": "Bogotá",
+   "lugar": "Sector Aguas Claras, localidad de San Cristóbal (cerros orientales)",
+   "lat": 4.711,
+   "lon": -74.072,
+   "estado": "controlado",
+   "inicio": "2026-12-24T11:30",
+   "act": "2026-12-24T12:22",
+   "ha": null,
+   "atienden": "Bomberos de Bogotá (estaciones Bellavista y Restrepo, Equipo de Incendios Forestales)",
+   "fuente": "Bomberos de Bogotá",
+   "url": "https://www.elespectador.com/bogota/bomberos-atienden-incendio-en-los-cerros-orientales-de-bogota-este-24-de-diciembre/",
+   "avance": [
+    [
+     "2026-12-24T11:30",
+     "Bomberos de Bogotá atienden incendio en cobertura vegetal en Aguas Claras (San Cristóbal) con las estaciones Bellavista y Restrepo y el Equipo de Incendios Forestales.",
+     "Bomberos de Bogotá",
+     "https://www.elespectador.com/bogota/bomberos-atienden-incendio-en-los-cerros-orientales-de-bogota-este-24-de-diciembre/"
+    ],
+    [
+     "2026-12-24T12:22",
+     "Bomberos de Bogotá informa que el incendio fue controlado, sin lesionados; indica que correspondería a una quema. Área afectada sin precisar.",
+     "Bomberos de Bogotá",
+     "https://www.eltiempo.com/bogota/reportan-fuerte-incendio-en-la-localidad-de-san-cristobal-de-bogota-gran-columna-de-humo-se-visualiza-desde-varios-sectores-de-la-capital-3611783"
+    ]
+   ]
+  }
+ ]
 }
