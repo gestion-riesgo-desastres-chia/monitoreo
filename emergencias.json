@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T08:45:00-05:00",
+ "t": "2026-12-25T09:45:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -10,9 +10,9 @@
    "lon": -73.933,
    "estado": "en control",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-25T01:49",
+   "act": "2026-12-25T09:05",
    "ha": null,
-   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; brigadas forestales; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. UNGRD con orden de desplegar capacidades. Helicóptero con Bambi Bucket (Gobernación y CAR) en alistamiento desde las 6:30 a. m. del 25 de diciembre; según Bomberos de Sopó no se requiere apoyo aéreo en la mañana",
+   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; brigadas forestales; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. UNGRD con orden de desplegar capacidades. Helicóptero con Bambi Bucket (Gobernación y CAR) en alistamiento desde las 6:30 a. m. del 25 de diciembre; según Bomberos de Sopó no se requería apoyo aéreo en la mañana; tras la reignición de focos (9:05 a. m.) se espera apoyo aéreo y el delegado departamental de Bomberos se desplaza al lugar",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
    "avance": [
@@ -69,6 +69,18 @@
      "En la noche del 24 de diciembre el gobernador informa que, según el último reporte del comando de Bomberos de Cundinamarca, el incendio está controlado en un 95 %. Después precisa que, según el comando de Bomberos de Sopó, no se requiere apoyo aéreo en la mañana del 25; un helicóptero con Bambi Bucket (Gobernación y CAR) queda en alistamiento desde las 6:30 a. m. por si cambian las condiciones. Hectáreas sin confirmar.",
      "Gobernación de Cundinamarca / Delegación Departamental de Bomberos de Cundinamarca",
      "https://www.eltiempo.com/colombia/otras-ciudades/gobernador-de-cundinamarca-jorge-emilio-rey-reporto-un-control-del-95-en-el-incendio-forestal-que-afecta-una-zona-de-reserva-del-municipio-de-sopo-3611865"
+    ],
+    [
+     "2026-12-25T08:43",
+     "En la mañana del 25 de diciembre el gobernador mantiene el reporte de 95 % de control; el helicóptero con sistema de extinción sigue en alerta desde las 6:30 a. m. sin realizar descargas de agua por ahora. Aún no hay informe oficial de extinción. Hectáreas sin confirmar.",
+     "Gobernación de Cundinamarca",
+     "https://www.semana.com/nacion/articulo/incendio-forestal-en-sopo-esta-controlado-en-un-95-confirma-el-gobernador-jorge-emilio-rey/202607/"
+    ],
+    [
+     "2026-12-25T09:05",
+     "El delegado departamental de Bomberos de Cundinamarca reporta la reignición de algunos focos en Sopó, que se están evaluando; se desplaza al lugar y se espera apoyo aéreo para el control y la liquidación, con la meta de lograr el control total durante el 25 de diciembre. Sin lesionados reportados. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
     ]
    ]
   },
