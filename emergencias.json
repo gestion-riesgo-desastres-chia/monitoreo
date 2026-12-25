@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T20:45:00-05:00",
+ "t": "2026-12-24T21:45:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -10,9 +10,9 @@
    "lon": -73.933,
    "estado": "activo",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-24T20:28",
+   "act": "2026-12-24T20:22",
    "ha": null,
-   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera y Gachancipá; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. Apoyo aéreo activado para el 25 de diciembre",
+   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. UNGRD con orden de desplegar capacidades. Apoyo aéreo activado para el 25 de diciembre",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
    "avance": [
@@ -51,6 +51,18 @@
      "Según el informe preliminar de Bomberos de Cundinamarca, el incendio no ha sido extinguido; buena parte del perímetro estaba contenida antes de la reactivación, y los fuertes vientos mantienen la emergencia activa.",
      "Delegación Departamental de Bomberos de Cundinamarca",
      "https://www.infobae.com/colombia/2026/12/25/incendio-se-reactivo-en-sopo-cundinamarca-y-amenaza-el-entorno-del-parque-pionono-abelardo-de-la-espriella-ordeno-reforzar-la-respuesta/"
+    ],
+    [
+     "2026-12-24T19:56",
+     "La Gobernación precisa que entre las 96 unidades en terreno también hay Bomberos de Guatavita.",
+     "Gobernación de Cundinamarca",
+     "https://www.semana.com/nacion/regionales/articulo/incendio-en-sopo-abelardo-de-la-espriella-ordeno-a-la-ungrd-desplegar-todas-las-capacidades-para-sofocarlo/202606/"
+    ],
+    [
+     "2026-12-24T20:22",
+     "El presidente de la República informa que ordenó al director de la UNGRD desplegar todas las capacidades necesarias para sofocar el incendio. Sigue activo; hectáreas sin confirmar.",
+     "Presidencia de la República / UNGRD",
+     "https://www.semana.com/nacion/regionales/articulo/incendio-en-sopo-abelardo-de-la-espriella-ordeno-a-la-ungrd-desplegar-todas-las-capacidades-para-sofocarlo/202606/"
     ]
    ]
   },
