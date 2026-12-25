@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T10:42:00-05:00",
+ "t": "2026-12-25T11:42:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -133,6 +133,34 @@
      "La Alcaldía de Bogotá informa que Bomberos reportó el control del incendio de Aguas Claras a las 11:52 a. m., con afectación de fauna y vegetación en zona colindante con los Cerros Orientales. Área afectada sin precisar.",
      "Alcaldía Mayor de Bogotá / Bomberos de Bogotá",
      "https://bogota.gov.co/mi-ciudad/seguridad/2026-12/bomberos-bogota-atienden-incendios-forestales-aguas-claras-y-gibraltar"
+    ]
+   ]
+  },
+  {
+   "id": "soacha-20261224-km-106",
+   "municipio": "Soacha",
+   "lugar": "Kilómetro 106 (sector no precisado por la fuente oficial)",
+   "lat": 4.579,
+   "lon": -74.217,
+   "estado": "liquidado",
+   "inicio": "2026-12-24T00:00",
+   "act": "2026-12-25T09:05",
+   "ha": null,
+   "atienden": "No precisado en la fuente oficial (reportado por la Delegación Departamental de Bomberos de Cundinamarca)",
+   "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
+   "url": "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284",
+   "avance": [
+    [
+     "2026-12-24T23:30",
+     "El informe preliminar de la Delegación Departamental de Bomberos (corte 11:30 p. m.) incluye a Soacha entre los siete incendios forestales del 24 de diciembre en Cundinamarca. Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
+    ],
+    [
+     "2026-12-25T09:05",
+     "El delegado departamental de Bomberos de Cundinamarca informa que el incendio en Soacha, en el kilómetro 106, ya fue liquidado. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
     ]
    ]
   }
