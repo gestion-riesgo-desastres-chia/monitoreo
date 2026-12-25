@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T09:45:00-05:00",
+ "t": "2026-12-25T10:42:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -10,9 +10,9 @@
    "lon": -73.933,
    "estado": "en control",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-25T09:05",
+   "act": "2026-12-25T10:22",
    "ha": null,
-   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; brigadas forestales; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. UNGRD con orden de desplegar capacidades. Helicóptero con Bambi Bucket (Gobernación y CAR) en alistamiento desde las 6:30 a. m. del 25 de diciembre; según Bomberos de Sopó no se requería apoyo aéreo en la mañana; tras la reignición de focos (9:05 a. m.) se espera apoyo aéreo y el delegado departamental de Bomberos se desplaza al lugar",
+   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; brigadas forestales; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. UNGRD con orden de desplegar capacidades. Helicóptero con Bambi Bucket (Gobernación y CAR) operando desde la mañana del 25 de diciembre sobre dos puntos calientes en el sector del Parque El Pionono; el delegado departamental de Bomberos se desplazó al lugar tras la reignición de focos (9:05 a. m.)",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
    "avance": [
@@ -81,6 +81,18 @@
      "El delegado departamental de Bomberos de Cundinamarca reporta la reignición de algunos focos en Sopó, que se están evaluando; se desplaza al lugar y se espera apoyo aéreo para el control y la liquidación, con la meta de lograr el control total durante el 25 de diciembre. Sin lesionados reportados. Hectáreas sin confirmar.",
      "Delegación Departamental de Bomberos de Cundinamarca",
      "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
+    ],
+    [
+     "2026-12-25T10:22",
+     "Ante las altas temperaturas previstas para la tarde, el gobernador informa que el helicóptero de la Gobernación y la CAR ya está en Sopó e inició la operación sobre dos puntos calientes en el sector del Parque El Pionono, con descargas de agua con Bambi Bucket para evitar nuevas reactivaciones. En tierra, los grupos operativos trabajaron hasta pasada la medianoche (95 % de control) y retomaron el control y enfriamiento a las 6:00 a. m. Hectáreas sin confirmar.",
+     "Gobernación de Cundinamarca",
+     "https://www.elespectador.com/bogota/incendio-en-sopo-alcanza-95-de-control-pero-persisten-puntos-calientes/"
+    ],
+    [
+     "2026-12-25T10:22",
+     "Balance preliminar de la Delegación Departamental de Bomberos: afectación en bosque nativo y pastos, sin viviendas afectadas. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.elespectador.com/bogota/incendio-en-sopo-alcanza-95-de-control-pero-persisten-puntos-calientes/"
     ]
    ]
   },
