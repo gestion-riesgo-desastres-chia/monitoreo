@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T01:42:00-05:00",
+ "t": "2026-12-25T02:45:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -8,11 +8,11 @@
    "lugar": "Vereda Cerro Pionono, montaña detrás de la planta de Alpina",
    "lat": 4.917,
    "lon": -73.933,
-   "estado": "activo",
+   "estado": "en control",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-24T20:22",
+   "act": "2026-12-25T01:49",
    "ha": null,
-   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. UNGRD con orden de desplegar capacidades. Apoyo aéreo activado para el 25 de diciembre",
+   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; brigadas forestales; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. UNGRD con orden de desplegar capacidades. Helicóptero con Bambi Bucket (Gobernación y CAR) en alistamiento desde las 6:30 a. m. del 25 de diciembre; según Bomberos de Sopó no se requiere apoyo aéreo en la mañana",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
    "avance": [
@@ -63,6 +63,12 @@
      "El presidente de la República informa que ordenó al director de la UNGRD desplegar todas las capacidades necesarias para sofocar el incendio. Sigue activo; hectáreas sin confirmar.",
      "Presidencia de la República / UNGRD",
      "https://www.semana.com/nacion/regionales/articulo/incendio-en-sopo-abelardo-de-la-espriella-ordeno-a-la-ungrd-desplegar-todas-las-capacidades-para-sofocarlo/202606/"
+    ],
+    [
+     "2026-12-25T01:49",
+     "En la noche del 24 de diciembre el gobernador informa que, según el último reporte del comando de Bomberos de Cundinamarca, el incendio está controlado en un 95 %. Después precisa que, según el comando de Bomberos de Sopó, no se requiere apoyo aéreo en la mañana del 25; un helicóptero con Bambi Bucket (Gobernación y CAR) queda en alistamiento desde las 6:30 a. m. por si cambian las condiciones. Hectáreas sin confirmar.",
+     "Gobernación de Cundinamarca / Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.eltiempo.com/colombia/otras-ciudades/gobernador-de-cundinamarca-jorge-emilio-rey-reporto-un-control-del-95-en-el-incendio-forestal-que-afecta-una-zona-de-reserva-del-municipio-de-sopo-3611865"
     ]
    ]
   },
