@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T20:41:00-05:00",
+ "t": "2026-12-25T21:45:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -10,7 +10,7 @@
    "lon": -73.933,
    "estado": "liquidado",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-25T19:30",
+   "act": "2026-12-25T20:44",
    "ha": null,
    "atienden": "Más de 90 personas: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Bomberos Cundinamarca; Unidad Departamental de Gestión del Riesgo; Ponalsar (Policía); Defensa Civil; Cruz Roja Colombiana; brigadas forestales de la CAR; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. Helicóptero con Bambi Bucket (Gobernación y CAR). UNGRD y Gobierno Nacional atentos para reforzar.",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
@@ -105,6 +105,12 @@
      "El gobernador informa que el incendio, activo desde la tarde del 24 de diciembre en inmediaciones del Parque El Pionono, fue extinguido al 100 %. A las labores en tierra se sumaron más de 35 descargas aéreas con más de 3.850 galones de agua; participaron más de 90 personas. Pide no hacer quemas a cielo abierto. Hectáreas sin confirmar. (Hora: publicación de la nota; el mensaje oficial no trae hora.)",
      "Gobernación de Cundinamarca",
      "https://www.infobae.com/colombia/2026/12/26/incendio-forestal-en-sopo-fue-extinguido-por-completo-gobernador-de-cundinamarca-pidio-a-la-ciudadania-no-hacer-quemas-a-cielo-abierto/"
+    ],
+    [
+     "2026-12-25T20:44",
+     "La Delegación Departamental de Bomberos de Cundinamarca, por medio de su delegado, confirma que el incendio cerca del Parque El Pionono quedó extinto al 100 % en la tarde del 25 de diciembre; el fuego afectó vegetación nativa. Hectáreas sin confirmar. (Hora: publicación de la nota; la fuente no da hora exacta de extinción.)",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/orden-publico/bomberos-cundinamarca-incendio-forestal-sopo-extinto-colombia-421320"
     ]
    ]
   },
