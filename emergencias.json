@@ -1,5 +1,5 @@
 {
- "t": "2026-12-25T18:41:00-05:00",
+ "t": "2026-12-25T19:45:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -8,11 +8,11 @@
    "lugar": "Vereda Cerro Pionono, montaña detrás de la planta de Alpina",
    "lat": 4.917,
    "lon": -73.933,
-   "estado": "en control",
+   "estado": "liquidado",
    "inicio": "2026-12-24T13:27",
-   "act": "2026-12-25T10:33",
+   "act": "2026-12-25T19:30",
    "ha": null,
-   "atienden": "96 unidades: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Ponalsar (Policía); Defensa Civil de Sopó; Cruz Roja Colombiana; brigadas forestales; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad; puesto de mando unificado instalado en el municipio. UNGRD con orden de desplegar capacidades. Helicóptero con Bambi Bucket (Gobernación y CAR) operando desde la mañana del 25 de diciembre sobre dos puntos calientes en el sector del Parque El Pionono; el delegado departamental de Bomberos se desplazó al lugar tras la reignición de focos (9:05 a. m.)",
+   "atienden": "Más de 90 personas: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Bomberos Cundinamarca; Unidad Departamental de Gestión del Riesgo; Ponalsar (Policía); Defensa Civil; Cruz Roja Colombiana; brigadas forestales de la CAR; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. Helicóptero con Bambi Bucket (Gobernación y CAR). UNGRD y Gobierno Nacional atentos para reforzar.",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
    "avance": [
@@ -99,6 +99,12 @@
      "La alcaldesa de Sopó indica que una de las hipótesis de las autoridades es que el incendio se originó en una fogata de turistas en los senderos del cerro. Se instaló un puesto de mando unificado; Bomberos de Cundinamarca mantiene monitoreo permanente y el helicóptero con Bambi Bucket descargó agua en focos de la parte alta por los fuertes vientos. Control del 95 %; sin reporte oficial de liquidación. Hectáreas sin confirmar.",
      "Alcaldía de Sopó",
      "https://www.bluradio.com/nacion/incendio-forestal-en-sopo-seria-causado-por-una-fogata-alcaldia-rg10"
+    ],
+    [
+     "2026-12-25T19:30",
+     "El gobernador informa que el incendio, activo desde la tarde del 24 de diciembre en inmediaciones del Parque El Pionono, fue extinguido al 100 %. A las labores en tierra se sumaron más de 35 descargas aéreas con más de 3.850 galones de agua; participaron más de 90 personas. Pide no hacer quemas a cielo abierto. Hectáreas sin confirmar. (Hora: publicación de la nota; el mensaje oficial no trae hora.)",
+     "Gobernación de Cundinamarca",
+     "https://www.infobae.com/colombia/2026/12/26/incendio-forestal-en-sopo-fue-extinguido-por-completo-gobernador-de-cundinamarca-pidio-a-la-ciudadania-no-hacer-quemas-a-cielo-abierto/"
     ]
    ]
   },
