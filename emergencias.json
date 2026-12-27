@@ -1,5 +1,5 @@
 {
- "t": "2026-12-27T04:42:00-05:00",
+ "t": "2026-12-27T05:42:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -11,7 +11,7 @@
    "estado": "liquidado",
    "inicio": "2026-12-24T13:27",
    "act": "2026-12-25T20:44",
-   "ha": null,
+   "ha": 300,
    "atienden": "Más de 90 personas: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Bomberos Cundinamarca; Unidad Departamental de Gestión del Riesgo; Ponalsar (Policía); Defensa Civil; Cruz Roja Colombiana; brigadas forestales de la CAR; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. Helicóptero con Bambi Bucket (Gobernación y CAR). UNGRD y Gobierno Nacional atentos para reforzar.",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
@@ -117,6 +117,12 @@
      "Un oficial del Cuerpo de Bomberos de Cundinamarca señala como hipótesis que un grupo que acampaba en el sector habría dejado una fogata mal apagada, que los fuertes vientos reactivaron. La causa sigue en investigación. Hectáreas sin confirmar por fuente oficial. (Hora: publicación de la nota.)",
      "Delegación Departamental de Bomberos de Cundinamarca",
      "https://www.elpais.com.co/colombia/controlan-incendio-forestal-en-sopo-cundinamarca-dejo-mas-de-30-hectareas-consumidas-por-las-llamas-2513.html"
+    ],
+    [
+     "2026-12-25T20:07",
+     "La Unidad para la Gestión del Riesgo de Cundinamarca reporta una afectación preliminar de 300 hectáreas por el incendio cerca del Parque El Pionono. Cifra preliminar, sujeta a confirmación. (Hora: publicación de la nota; el mensaje oficial no trae hora.)",
+     "UAEGRD Cundinamarca",
+     "https://www.eltiempo.com/colombia/extinguen-por-completo-el-incendio-forestal-en-sopo-confirmo-el-gobernador-jorge-emilio-rey-3611947"
     ]
    ]
   },
