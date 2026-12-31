@@ -1,5 +1,5 @@
 {
- "t": "2026-12-31T12:42:00-05:00",
+ "t": "2026-12-31T13:50:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -213,6 +213,34 @@
      "Bomberos de Bogotá informa que controló un incendio forestal en la vereda El Verjón, Alto de Silverio (Chapinero), con apoyo de sus equipos de incendios forestales y de Aeronaves No Tripuladas (SART); sin lesionados reportados. Hora de inicio no informada (solo se registra la fecha); hectáreas sin precisar. (Hora: publicación de la nota.)",
      "Bomberos de Bogotá",
      "https://www.elespectador.com/bogota/nuevo-incendio-forestal-en-bogota-bomberos-controlaron-emergencia-en-chapinero/"
+    ]
+   ]
+  },
+  {
+   "id": "soacha-20261227-alo",
+   "municipio": "Soacha",
+   "lugar": "Sector de la Avenida Longitudinal de Occidente (ALO) (punto exacto no precisado por la fuente oficial)",
+   "lat": 4.579,
+   "lon": -74.217,
+   "estado": "en control",
+   "inicio": "2026-12-27T00:00",
+   "act": "2026-12-27T15:22",
+   "ha": null,
+   "atienden": "Cuerpo de Bomberos de Soacha, con acompañamiento y coordinación de la Unidad Departamental de Gestión del Riesgo de Cundinamarca; Policía de Soacha encargada de investigar",
+   "fuente": "Gobernación de Cundinamarca",
+   "url": "https://www.semana.com/nacion/articulo/gobernador-jorge-emilio-rey-reporta-incendio-en-soacha-y-pide-investigar-quien-esta-detras-no-estamos-frente-a-hechos-aislados/202606/",
+   "avance": [
+    [
+     "2026-12-27T13:52",
+     "El gobernador de Cundinamarca reporta un nuevo incendio forestal en el sector de la ALO, en Soacha, atendido por Bomberos de Soacha; la Unidad Departamental de Gestión del Riesgo coordina el acompañamiento. Señala que el fuego se repite semana tras semana en el mismo punto y que estaría provocado. Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar. (Hora: publicación de la nota.)",
+     "Gobernación de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/nuevo-incendio-soacha-gobernador-investigar-provocado-intencionalmente-421417"
+    ],
+    [
+     "2026-12-27T15:22",
+     "La Gobernación informa que Bomberos de Soacha permanecen en el corredor de la ALO en labores para controlar el fuego, que afectó la visibilidad en la vía durante el plan retorno; pidió a la Policía de Soacha investigar a los responsables. Sin reporte oficial posterior de control ni de liquidación. Hectáreas sin confirmar. (Hora: publicación de la nota.)",
+     "Gobernación de Cundinamarca",
+     "https://www.semana.com/nacion/articulo/gobernador-jorge-emilio-rey-reporta-incendio-en-soacha-y-pide-investigar-quien-esta-detras-no-estamos-frente-a-hechos-aislados/202606/"
     ]
    ]
   }
