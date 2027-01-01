@@ -1,5 +1,5 @@
 {
-  "t": "2027-01-01T12:42:00-05:00",
+  "t": "2027-01-01T13:41:00-05:00",
   "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
   "e": [
     {
@@ -241,6 +241,28 @@
           "La Gobernación informa que Bomberos de Soacha permanecen en el corredor de la ALO en labores para controlar el fuego, que afectó la visibilidad en la vía durante el plan retorno; pidió a la Policía de Soacha investigar a los responsables. Sin reporte oficial posterior de control ni de liquidación. Hectáreas sin confirmar. (Hora: publicación de la nota.)",
           "Gobernación de Cundinamarca",
           "https://www.semana.com/nacion/articulo/gobernador-jorge-emilio-rey-reporta-incendio-en-soacha-y-pide-investigar-quien-esta-detras-no-estamos-frente-a-hechos-aislados/202606/"
+        ]
+      ]
+    },
+    {
+      "id": "soacha-20270101-san-nicolas",
+      "municipio": "Soacha",
+      "lugar": "Sector San Nicolás, zona cercana a planta de tratamiento (difícil acceso, a unos 40–45 min a pie)",
+      "lat": 4.579,
+      "lon": -74.217,
+      "estado": "activo",
+      "inicio": "2027-01-01T00:00",
+      "act": "2027-01-01T13:37",
+      "ha": null,
+      "atienden": "Bomberos oficiales y voluntarios (según el delegado departamental de Bomberos de Cundinamarca)",
+      "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
+      "url": "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/",
+      "avance": [
+        [
+          "2027-01-01T13:37",
+          "El delegado departamental de Bomberos de Cundinamarca reporta un incendio forestal en el sector San Nicolás de Soacha, cerca de una planta de tratamiento y de difícil acceso (40–45 min a pie). Lo atienden Bomberos oficiales y voluntarios. Como hipótesis, se habría originado por la caída de un volador (pólvora). Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar. (Hora: publicación de la nota.)",
+          "Delegación Departamental de Bomberos de Cundinamarca",
+          "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/"
         ]
       ]
     }
