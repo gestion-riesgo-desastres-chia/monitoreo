@@ -1,5 +1,5 @@
 {
-  "t": "2027-01-01T13:41:00-05:00",
+  "t": "2027-01-01T14:41:31-05:00",
   "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
   "e": [
     {
@@ -252,9 +252,9 @@
       "lon": -74.217,
       "estado": "activo",
       "inicio": "2027-01-01T00:00",
-      "act": "2027-01-01T13:37",
+      "act": "2027-01-01T14:22",
       "ha": null,
-      "atienden": "Bomberos oficiales y voluntarios (según el delegado departamental de Bomberos de Cundinamarca)",
+      "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), según el delegado departamental de Bomberos de Cundinamarca",
       "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
       "url": "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/",
       "avance": [
@@ -263,6 +263,12 @@
           "El delegado departamental de Bomberos de Cundinamarca reporta un incendio forestal en el sector San Nicolás de Soacha, cerca de una planta de tratamiento y de difícil acceso (40–45 min a pie). Lo atienden Bomberos oficiales y voluntarios. Como hipótesis, se habría originado por la caída de un volador (pólvora). Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar. (Hora: publicación de la nota.)",
           "Delegación Departamental de Bomberos de Cundinamarca",
           "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/"
+        ],
+        [
+          "2027-01-01T14:22",
+          "Según el capitán de Bomberos de Cundinamarca, unidades de Bomberos de Cundinamarca y de Soacha atienden el incendio (sector San Nicolás, zona de Mondoñedo); el acceso exige caminar 40–45 min. La columna de humo se desplaza hacia varias localidades de Bogotá. Bomberos de Bogotá desmintió un segundo incendio en los cerros orientales y atribuyó el humo a este evento. Sigue en atención; sin balance oficial de hectáreas. (Hora: actualización de la nota.)",
+          "Delegación Departamental de Bomberos de Cundinamarca",
+          "https://www.lafm.com.co/actualidad/bogota-soacha-incendio-forestal-mondonedo-genera-nube-de-humo-se-extiende-por-varias-localidades-421853"
         ]
       ]
     }
