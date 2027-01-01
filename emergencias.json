@@ -1,5 +1,5 @@
 {
-  "t": "2027-01-01T16:41:36-05:00",
+  "t": "2027-01-01T17:45:00-05:00",
   "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
   "e": [
     {
@@ -252,9 +252,9 @@
       "lon": -74.217,
       "estado": "activo",
       "inicio": "2027-01-01T00:00",
-      "act": "2027-01-01T14:22",
+      "act": "2027-01-01T16:51",
       "ha": null,
-      "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), según el delegado departamental de Bomberos de Cundinamarca",
+      "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), según el delegado departamental de Bomberos de Cundinamarca; apoyo de Bomberos de Bogotá (estaciones Bosa y Kennedy y equipo especializado en incendios forestales)",
       "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
       "url": "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/",
       "avance": [
@@ -269,6 +269,12 @@
           "Según el capitán de Bomberos de Cundinamarca, unidades de Bomberos de Cundinamarca y de Soacha atienden el incendio (sector San Nicolás, zona de Mondoñedo); el acceso exige caminar 40–45 min. La columna de humo se desplaza hacia varias localidades de Bogotá. Bomberos de Bogotá desmintió un segundo incendio en los cerros orientales y atribuyó el humo a este evento. Sigue en atención; sin balance oficial de hectáreas. (Hora: actualización de la nota.)",
           "Delegación Departamental de Bomberos de Cundinamarca",
           "https://www.lafm.com.co/actualidad/bogota-soacha-incendio-forestal-mondonedo-genera-nube-de-humo-se-extiende-por-varias-localidades-421853"
+        ],
+        [
+          "2027-01-01T16:51",
+          "Bomberos de Bogotá informa que el humo del incendio se extiende al menos a ocho localidades (Bosa, Kennedy, Fontibón, Engativá, Santa Fe, Usaquén, Suba y Ciudad Bolívar). Según la nota, unidades de las estaciones Bosa y Kennedy y el equipo especializado en incendios forestales de Bogotá se desplazaron a apoyar las labores de control y supresión de Bomberos de Soacha y Cundinamarca. Sigue en atención; sin porcentaje de control ni balance oficial de hectáreas. (Hora: publicación de la nota.)",
+          "Bomberos de Bogotá",
+          "https://www.bluradio.com/regiones/bogota/incendio-forestal-soacha-humo-localidades-bogota-bomberos-apoyan-control-rs15"
         ]
       ]
     }
