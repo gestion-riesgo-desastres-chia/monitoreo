@@ -1,288 +1,294 @@
 {
-  "t": "2027-01-01T19:45:00-05:00",
-  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
-  "e": [
-    {
-      "id": "sopo-20261224-montana-alpina",
-      "municipio": "Sopó",
-      "lugar": "Vereda Cerro Pionono, montaña detrás de la planta de Alpina",
-      "lat": 4.917,
-      "lon": -73.933,
-      "estado": "liquidado",
-      "inicio": "2026-12-24T13:27",
-      "act": "2026-12-25T20:44",
-      "ha": 300,
-      "atienden": "Más de 90 personas: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Bomberos Cundinamarca; Unidad Departamental de Gestión del Riesgo; Ponalsar (Policía); Defensa Civil; Cruz Roja Colombiana; brigadas forestales de la CAR; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. Helicóptero con Bambi Bucket (Gobernación y CAR). UNGRD y Gobierno Nacional atentos para reforzar.",
-      "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
-      "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
-      "avance": [
-        [
-          "2026-12-24T13:27",
-          "Incendio forestal en una montaña detrás de la fábrica de Alpina. El delegado departamental de Bomberos informa que Bomberos de Sopó atienden y que Bomberos de La Calera y Tocancipá se desplazan; la emergencia está siendo controlada. Hectáreas sin confirmar.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808"
-        ],
-        [
-          "2026-12-24T14:11",
-          "Según el Cuerpo Oficial de Bomberos, el incendio está en control progresivo, con al menos 45 personas en labores de mitigación. La nota ubica el fuego en el sector Cerro Pionono, detrás de la fábrica de Alpina. Hectáreas sin confirmar.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.semana.com/nacion/bogota/articulo/incendios-forestales-afectan-a-bogota-y-municipios-cercanos-en-plena-navidad-alcalde-galan-hizo-un-llamado-de-alerta/202650/"
-        ],
-        [
-          "2026-12-24T16:20",
-          "Gestión del Riesgo de Cundinamarca informa que el incendio se presenta en la vereda Cerro Pionono y lo atienden 45 personas, con Bomberos de Sopó, Tocancipá, La Calera y Gachancipá, Ponalsar, Defensa Civil, autoridades municipales y comunidad. Sin reporte oficial de liquidación ni de hectáreas.",
-          "UAEGRD Cundinamarca",
-          "https://www.eltiempo.com/bogota/incendios-forestales-en-bogota-y-cundinamarca-este-jueves-24-de-diciembre-ultimos-reportes-novedades-y-pronunciamientos-sobre-las-emergencias-3611840"
-        ],
-        [
-          "2026-12-24T14:37",
-          "Bomberos de Cundinamarca reporta 80 % de control: de cuatro focos identificados, tres fueron disipados y uno permanece activo. Hectáreas sin confirmar.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.noticiascaracol.com/colombia/videos-incendio-forestal-de-gran-magnitud-se-registra-cerca-de-la-cabana-de-alpina-en-sopo-so35"
-        ],
-        [
-          "2026-12-24T19:56",
-          "El gobernador informa que el incendio, que había llegado a 80 % de control, se reactivó y se extendió hacia el Parque El Pionono. Atienden 96 unidades; se organizaron relevos, carrotanques y piscinas de almacenamiento de agua. Se activó el protocolo de apoyo aéreo: las operaciones aéreas empiezan el viernes 25 de diciembre a primera hora. Hectáreas sin confirmar.",
-          "Gobernación de Cundinamarca",
-          "https://www.eltiempo.com/bogota/incendios-forestales-en-bogota-y-cundinamarca-este-jueves-24-de-diciembre-ultimos-reportes-novedades-y-pronunciamientos-sobre-las-emergencias-3611840"
-        ],
-        [
-          "2026-12-24T20:28",
-          "Según el informe preliminar de Bomberos de Cundinamarca, el incendio no ha sido extinguido; buena parte del perímetro estaba contenida antes de la reactivación, y los fuertes vientos mantienen la emergencia activa.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.infobae.com/colombia/2026/12/25/incendio-se-reactivo-en-sopo-cundinamarca-y-amenaza-el-entorno-del-parque-pionono-abelardo-de-la-espriella-ordeno-reforzar-la-respuesta/"
-        ],
-        [
-          "2026-12-24T19:56",
-          "La Gobernación precisa que entre las 96 unidades en terreno también hay Bomberos de Guatavita.",
-          "Gobernación de Cundinamarca",
-          "https://www.semana.com/nacion/regionales/articulo/incendio-en-sopo-abelardo-de-la-espriella-ordeno-a-la-ungrd-desplegar-todas-las-capacidades-para-sofocarlo/202606/"
-        ],
-        [
-          "2026-12-24T20:22",
-          "El presidente de la República informa que ordenó al director de la UNGRD desplegar todas las capacidades necesarias para sofocar el incendio. Sigue activo; hectáreas sin confirmar.",
-          "Presidencia de la República / UNGRD",
-          "https://www.semana.com/nacion/regionales/articulo/incendio-en-sopo-abelardo-de-la-espriella-ordeno-a-la-ungrd-desplegar-todas-las-capacidades-para-sofocarlo/202606/"
-        ],
-        [
-          "2026-12-25T01:49",
-          "En la noche del 24 de diciembre el gobernador informa que, según el último reporte del comando de Bomberos de Cundinamarca, el incendio está controlado en un 95 %. Después precisa que, según el comando de Bomberos de Sopó, no se requiere apoyo aéreo en la mañana del 25; un helicóptero con Bambi Bucket (Gobernación y CAR) queda en alistamiento desde las 6:30 a. m. por si cambian las condiciones. Hectáreas sin confirmar.",
-          "Gobernación de Cundinamarca / Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.eltiempo.com/colombia/otras-ciudades/gobernador-de-cundinamarca-jorge-emilio-rey-reporto-un-control-del-95-en-el-incendio-forestal-que-afecta-una-zona-de-reserva-del-municipio-de-sopo-3611865"
-        ],
-        [
-          "2026-12-25T08:43",
-          "En la mañana del 25 de diciembre el gobernador mantiene el reporte de 95 % de control; el helicóptero con sistema de extinción sigue en alerta desde las 6:30 a. m. sin realizar descargas de agua por ahora. Aún no hay informe oficial de extinción. Hectáreas sin confirmar.",
-          "Gobernación de Cundinamarca",
-          "https://www.semana.com/nacion/articulo/incendio-forestal-en-sopo-esta-controlado-en-un-95-confirma-el-gobernador-jorge-emilio-rey/202607/"
-        ],
-        [
-          "2026-12-25T09:05",
-          "El delegado departamental de Bomberos de Cundinamarca reporta la reignición de algunos focos en Sopó, que se están evaluando; se desplaza al lugar y se espera apoyo aéreo para el control y la liquidación, con la meta de lograr el control total durante el 25 de diciembre. Sin lesionados reportados. Hectáreas sin confirmar.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
-        ],
-        [
-          "2026-12-25T10:22",
-          "Ante las altas temperaturas previstas para la tarde, el gobernador informa que el helicóptero de la Gobernación y la CAR ya está en Sopó e inició la operación sobre dos puntos calientes en el sector del Parque El Pionono, con descargas de agua con Bambi Bucket para evitar nuevas reactivaciones. En tierra, los grupos operativos trabajaron hasta pasada la medianoche (95 % de control) y retomaron el control y enfriamiento a las 6:00 a. m. Hectáreas sin confirmar.",
-          "Gobernación de Cundinamarca",
-          "https://www.elespectador.com/bogota/incendio-en-sopo-alcanza-95-de-control-pero-persisten-puntos-calientes/"
-        ],
-        [
-          "2026-12-25T10:22",
-          "Balance preliminar de la Delegación Departamental de Bomberos: afectación en bosque nativo y pastos, sin viviendas afectadas. Hectáreas sin confirmar.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.elespectador.com/bogota/incendio-en-sopo-alcanza-95-de-control-pero-persisten-puntos-calientes/"
-        ],
-        [
-          "2026-12-25T10:33",
-          "La alcaldesa de Sopó indica que una de las hipótesis de las autoridades es que el incendio se originó en una fogata de turistas en los senderos del cerro. Se instaló un puesto de mando unificado; Bomberos de Cundinamarca mantiene monitoreo permanente y el helicóptero con Bambi Bucket descargó agua en focos de la parte alta por los fuertes vientos. Control del 95 %; sin reporte oficial de liquidación. Hectáreas sin confirmar.",
-          "Alcaldía de Sopó",
-          "https://www.bluradio.com/nacion/incendio-forestal-en-sopo-seria-causado-por-una-fogata-alcaldia-rg10"
-        ],
-        [
-          "2026-12-25T19:30",
-          "El gobernador informa que el incendio, activo desde la tarde del 24 de diciembre en inmediaciones del Parque El Pionono, fue extinguido al 100 %. A las labores en tierra se sumaron más de 35 descargas aéreas con más de 3.850 galones de agua; participaron más de 90 personas. Pide no hacer quemas a cielo abierto. Hectáreas sin confirmar. (Hora: publicación de la nota; el mensaje oficial no trae hora.)",
-          "Gobernación de Cundinamarca",
-          "https://www.infobae.com/colombia/2026/12/26/incendio-forestal-en-sopo-fue-extinguido-por-completo-gobernador-de-cundinamarca-pidio-a-la-ciudadania-no-hacer-quemas-a-cielo-abierto/"
-        ],
-        [
-          "2026-12-25T20:44",
-          "La Delegación Departamental de Bomberos de Cundinamarca, por medio de su delegado, confirma que el incendio cerca del Parque El Pionono quedó extinto al 100 % en la tarde del 25 de diciembre; el fuego afectó vegetación nativa. Hectáreas sin confirmar. (Hora: publicación de la nota; la fuente no da hora exacta de extinción.)",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.lafm.com.co/orden-publico/bomberos-cundinamarca-incendio-forestal-sopo-extinto-colombia-421320"
-        ],
-        [
-          "2026-12-25T21:45",
-          "Un oficial del Cuerpo de Bomberos de Cundinamarca señala como hipótesis que un grupo que acampaba en el sector habría dejado una fogata mal apagada, que los fuertes vientos reactivaron. La causa sigue en investigación. Hectáreas sin confirmar por fuente oficial. (Hora: publicación de la nota.)",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.elpais.com.co/colombia/controlan-incendio-forestal-en-sopo-cundinamarca-dejo-mas-de-30-hectareas-consumidas-por-las-llamas-2513.html"
-        ],
-        [
-          "2026-12-25T20:07",
-          "La Unidad para la Gestión del Riesgo de Cundinamarca reporta una afectación preliminar de 300 hectáreas por el incendio cerca del Parque El Pionono. Cifra preliminar, sujeta a confirmación. (Hora: publicación de la nota; el mensaje oficial no trae hora.)",
-          "UAEGRD Cundinamarca",
-          "https://www.eltiempo.com/colombia/extinguen-por-completo-el-incendio-forestal-en-sopo-confirmo-el-gobernador-jorge-emilio-rey-3611947"
-        ]
-      ]
-    },
-    {
-      "id": "bogota-20261224-aguas-claras",
-      "municipio": "Bogotá",
-      "lugar": "Sector Aguas Claras, localidad de San Cristóbal (cerros orientales)",
-      "lat": 4.711,
-      "lon": -74.072,
-      "estado": "controlado",
-      "inicio": "2026-12-24T11:30",
-      "act": "2026-12-24T12:22",
-      "ha": null,
-      "atienden": "Bomberos de Bogotá (estaciones Bellavista y Restrepo, Equipo de Incendios Forestales)",
-      "fuente": "Bomberos de Bogotá",
-      "url": "https://www.elespectador.com/bogota/bomberos-atienden-incendio-en-los-cerros-orientales-de-bogota-este-24-de-diciembre/",
-      "avance": [
-        [
-          "2026-12-24T11:30",
-          "Bomberos de Bogotá atienden incendio en cobertura vegetal en Aguas Claras (San Cristóbal) con las estaciones Bellavista y Restrepo y el Equipo de Incendios Forestales.",
-          "Bomberos de Bogotá",
-          "https://www.elespectador.com/bogota/bomberos-atienden-incendio-en-los-cerros-orientales-de-bogota-este-24-de-diciembre/"
-        ],
-        [
-          "2026-12-24T12:22",
-          "Bomberos de Bogotá informa que el incendio fue controlado, sin lesionados; indica que correspondería a una quema. Área afectada sin precisar.",
-          "Bomberos de Bogotá",
-          "https://www.eltiempo.com/bogota/reportan-fuerte-incendio-en-la-localidad-de-san-cristobal-de-bogota-gran-columna-de-humo-se-visualiza-desde-varios-sectores-de-la-capital-3611783"
-        ],
-        [
-          "2026-12-24T19:54",
-          "Balance de la directora de Bomberos de Bogotá: el 24 de diciembre se atendieron siete incendios forestales en la ciudad (tres en San Cristóbal y uno en Ciudad Bolívar, Suba, Bosa y Usme). Pide no hacer quemas ni fogatas en zonas boscosas.",
-          "Bomberos de Bogotá",
-          "https://www.eltiempo.com/bogota/incendios-forestales-en-bogota-y-cundinamarca-este-jueves-24-de-diciembre-ultimos-reportes-novedades-y-pronunciamientos-sobre-las-emergencias-3611840"
-        ],
-        [
-          "2026-12-24T11:52",
-          "La Alcaldía de Bogotá informa que Bomberos reportó el control del incendio de Aguas Claras a las 11:52 a. m., con afectación de fauna y vegetación en zona colindante con los Cerros Orientales. Área afectada sin precisar.",
-          "Alcaldía Mayor de Bogotá / Bomberos de Bogotá",
-          "https://bogota.gov.co/mi-ciudad/seguridad/2026-12/bomberos-bogota-atienden-incendios-forestales-aguas-claras-y-gibraltar"
-        ]
-      ]
-    },
-    {
-      "id": "soacha-20261224-km-106",
-      "municipio": "Soacha",
-      "lugar": "Kilómetro 106 (sector no precisado por la fuente oficial)",
-      "lat": 4.579,
-      "lon": -74.217,
-      "estado": "liquidado",
-      "inicio": "2026-12-24T00:00",
-      "act": "2026-12-25T09:05",
-      "ha": null,
-      "atienden": "No precisado en la fuente oficial (reportado por la Delegación Departamental de Bomberos de Cundinamarca)",
-      "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
-      "url": "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284",
-      "avance": [
-        [
-          "2026-12-24T23:30",
-          "El informe preliminar de la Delegación Departamental de Bomberos (corte 11:30 p. m.) incluye a Soacha entre los siete incendios forestales del 24 de diciembre en Cundinamarca. Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
-        ],
-        [
-          "2026-12-25T09:05",
-          "El delegado departamental de Bomberos de Cundinamarca informa que el incendio en Soacha, en el kilómetro 106, ya fue liquidado. Hectáreas sin confirmar.",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
-        ]
-      ]
-    },
-    {
-      "id": "bogota-20261229-el-verjon",
-      "municipio": "Bogotá",
-      "lugar": "Vereda El Verjón, sector Alto de Silverio, localidad de Chapinero (cerros orientales)",
-      "lat": 4.711,
-      "lon": -74.072,
-      "estado": "controlado",
-      "inicio": "2026-12-29T00:00",
-      "act": "2026-12-29T17:08",
-      "ha": null,
-      "atienden": "Bomberos de Bogotá (equipo especializado de incendios forestales y equipo de Aeronaves No Tripuladas, SART)",
-      "fuente": "Bomberos de Bogotá",
-      "url": "https://www.elespectador.com/bogota/nuevo-incendio-forestal-en-bogota-bomberos-controlaron-emergencia-en-chapinero/",
-      "avance": [
-        [
-          "2026-12-29T17:08",
-          "Bomberos de Bogotá informa que controló un incendio forestal en la vereda El Verjón, Alto de Silverio (Chapinero), con apoyo de sus equipos de incendios forestales y de Aeronaves No Tripuladas (SART); sin lesionados reportados. Hora de inicio no informada (solo se registra la fecha); hectáreas sin precisar. (Hora: publicación de la nota.)",
-          "Bomberos de Bogotá",
-          "https://www.elespectador.com/bogota/nuevo-incendio-forestal-en-bogota-bomberos-controlaron-emergencia-en-chapinero/"
-        ]
-      ]
-    },
-    {
-      "id": "soacha-20261227-alo",
-      "municipio": "Soacha",
-      "lugar": "Sector de la Avenida Longitudinal de Occidente (ALO) (punto exacto no precisado por la fuente oficial)",
-      "lat": 4.579,
-      "lon": -74.217,
-      "estado": "en control",
-      "inicio": "2026-12-27T00:00",
-      "act": "2026-12-27T15:22",
-      "ha": null,
-      "atienden": "Cuerpo de Bomberos de Soacha, con acompañamiento y coordinación de la Unidad Departamental de Gestión del Riesgo de Cundinamarca; Policía de Soacha encargada de investigar",
-      "fuente": "Gobernación de Cundinamarca",
-      "url": "https://www.semana.com/nacion/articulo/gobernador-jorge-emilio-rey-reporta-incendio-en-soacha-y-pide-investigar-quien-esta-detras-no-estamos-frente-a-hechos-aislados/202606/",
-      "avance": [
-        [
-          "2026-12-27T13:52",
-          "El gobernador de Cundinamarca reporta un nuevo incendio forestal en el sector de la ALO, en Soacha, atendido por Bomberos de Soacha; la Unidad Departamental de Gestión del Riesgo coordina el acompañamiento. Señala que el fuego se repite semana tras semana en el mismo punto y que estaría provocado. Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar. (Hora: publicación de la nota.)",
-          "Gobernación de Cundinamarca",
-          "https://www.lafm.com.co/actualidad/nuevo-incendio-soacha-gobernador-investigar-provocado-intencionalmente-421417"
-        ],
-        [
-          "2026-12-27T15:22",
-          "La Gobernación informa que Bomberos de Soacha permanecen en el corredor de la ALO en labores para controlar el fuego, que afectó la visibilidad en la vía durante el plan retorno; pidió a la Policía de Soacha investigar a los responsables. Sin reporte oficial posterior de control ni de liquidación. Hectáreas sin confirmar. (Hora: publicación de la nota.)",
-          "Gobernación de Cundinamarca",
-          "https://www.semana.com/nacion/articulo/gobernador-jorge-emilio-rey-reporta-incendio-en-soacha-y-pide-investigar-quien-esta-detras-no-estamos-frente-a-hechos-aislados/202606/"
-        ]
-      ]
-    },
-    {
-      "id": "soacha-20270101-san-nicolas",
-      "municipio": "Soacha",
-      "lugar": "Sector San Nicolás, zona cercana a planta de tratamiento (difícil acceso, a unos 40–45 min a pie)",
-      "lat": 4.579,
-      "lon": -74.217,
-      "estado": "activo",
-      "inicio": "2027-01-01T00:00",
-      "act": "2027-01-01T18:20",
-      "ha": null,
-      "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), según el delegado departamental de Bomberos de Cundinamarca; apoyo de Bomberos de Bogotá (estaciones Bosa y Kennedy, 14 unidades, 2 máquinas extintoras, 2 carrotanques, equipo especializado en incendios forestales y aeronaves no tripuladas)",
-      "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
-      "url": "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/",
-      "avance": [
-        [
-          "2027-01-01T13:37",
-          "El delegado departamental de Bomberos de Cundinamarca reporta un incendio forestal en el sector San Nicolás de Soacha, cerca de una planta de tratamiento y de difícil acceso (40–45 min a pie). Lo atienden Bomberos oficiales y voluntarios. Como hipótesis, se habría originado por la caída de un volador (pólvora). Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar. (Hora: publicación de la nota.)",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/"
-        ],
-        [
-          "2027-01-01T14:22",
-          "Según el capitán de Bomberos de Cundinamarca, unidades de Bomberos de Cundinamarca y de Soacha atienden el incendio (sector San Nicolás, zona de Mondoñedo); el acceso exige caminar 40–45 min. La columna de humo se desplaza hacia varias localidades de Bogotá. Bomberos de Bogotá desmintió un segundo incendio en los cerros orientales y atribuyó el humo a este evento. Sigue en atención; sin balance oficial de hectáreas. (Hora: actualización de la nota.)",
-          "Delegación Departamental de Bomberos de Cundinamarca",
-          "https://www.lafm.com.co/actualidad/bogota-soacha-incendio-forestal-mondonedo-genera-nube-de-humo-se-extiende-por-varias-localidades-421853"
-        ],
-        [
-          "2027-01-01T16:51",
-          "Bomberos de Bogotá informa que el humo del incendio se extiende al menos a ocho localidades (Bosa, Kennedy, Fontibón, Engativá, Santa Fe, Usaquén, Suba y Ciudad Bolívar). Según la nota, unidades de las estaciones Bosa y Kennedy y el equipo especializado en incendios forestales de Bogotá se desplazaron a apoyar las labores de control y supresión de Bomberos de Soacha y Cundinamarca. Sigue en atención; sin porcentaje de control ni balance oficial de hectáreas. (Hora: publicación de la nota.)",
-          "Bomberos de Bogotá",
-          "https://www.bluradio.com/regiones/bogota/incendio-forestal-soacha-humo-localidades-bogota-bomberos-apoyan-control-rs15"
-        ],
-        [
-          "2027-01-01T18:20",
-          "La Alcaldía de Bogotá (corte 6:20 p. m.) informa que continúan las labores de control y extinción en la vereda San Nicolás. Bomberos de Bogotá aporta 14 unidades, 2 máquinas extintoras, 2 carrotanques, equipo especializado en incendios forestales y aeronaves no tripuladas, en apoyo a Bomberos de Soacha y Cundinamarca. El delegado departamental de Bomberos lo califica como un incendio forestal de gran magnitud. Sin porcentaje de control ni balance oficial de hectáreas.",
-          "Alcaldía de Bogotá / Bomberos de Bogotá",
-          "https://bogota.gov.co/mi-ciudad/seguridad/2027-01/bomberos-atienden-incendio-forestal-en-soacha-y-humo-cubre-bogota"
-        ]
-      ]
-    }
-  ]
+ "t": "2027-01-01T20:41:00-05:00",
+ "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
+ "e": [
+  {
+   "id": "sopo-20261224-montana-alpina",
+   "municipio": "Sopó",
+   "lugar": "Vereda Cerro Pionono, montaña detrás de la planta de Alpina",
+   "lat": 4.917,
+   "lon": -73.933,
+   "estado": "liquidado",
+   "inicio": "2026-12-24T13:27",
+   "act": "2026-12-25T20:44",
+   "ha": 300,
+   "atienden": "Más de 90 personas: Bomberos de Sopó, Tocancipá, La Calera, Gachancipá y Guatavita; Bomberos Cundinamarca; Unidad Departamental de Gestión del Riesgo; Ponalsar (Policía); Defensa Civil; Cruz Roja Colombiana; brigadas forestales de la CAR; Alcaldía y oficina de gestión del riesgo de Sopó; comunidad. Helicóptero con Bambi Bucket (Gobernación y CAR). UNGRD y Gobierno Nacional atentos para reforzar.",
+   "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
+   "url": "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808",
+   "avance": [
+    [
+     "2026-12-24T13:27",
+     "Incendio forestal en una montaña detrás de la fábrica de Alpina. El delegado departamental de Bomberos informa que Bomberos de Sopó atienden y que Bomberos de La Calera y Tocancipá se desplazan; la emergencia está siendo controlada. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.eltiempo.com/bogota/video-se-reporta-incendio-cerca-a-la-fabrica-de-alpina-en-sopo-cundinamarca-bomberos-policia-y-defensa-civil-atienden-la-emergencia-3611808"
+    ],
+    [
+     "2026-12-24T14:11",
+     "Según el Cuerpo Oficial de Bomberos, el incendio está en control progresivo, con al menos 45 personas en labores de mitigación. La nota ubica el fuego en el sector Cerro Pionono, detrás de la fábrica de Alpina. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.semana.com/nacion/bogota/articulo/incendios-forestales-afectan-a-bogota-y-municipios-cercanos-en-plena-navidad-alcalde-galan-hizo-un-llamado-de-alerta/202650/"
+    ],
+    [
+     "2026-12-24T16:20",
+     "Gestión del Riesgo de Cundinamarca informa que el incendio se presenta en la vereda Cerro Pionono y lo atienden 45 personas, con Bomberos de Sopó, Tocancipá, La Calera y Gachancipá, Ponalsar, Defensa Civil, autoridades municipales y comunidad. Sin reporte oficial de liquidación ni de hectáreas.",
+     "UAEGRD Cundinamarca",
+     "https://www.eltiempo.com/bogota/incendios-forestales-en-bogota-y-cundinamarca-este-jueves-24-de-diciembre-ultimos-reportes-novedades-y-pronunciamientos-sobre-las-emergencias-3611840"
+    ],
+    [
+     "2026-12-24T14:37",
+     "Bomberos de Cundinamarca reporta 80 % de control: de cuatro focos identificados, tres fueron disipados y uno permanece activo. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.noticiascaracol.com/colombia/videos-incendio-forestal-de-gran-magnitud-se-registra-cerca-de-la-cabana-de-alpina-en-sopo-so35"
+    ],
+    [
+     "2026-12-24T19:56",
+     "El gobernador informa que el incendio, que había llegado a 80 % de control, se reactivó y se extendió hacia el Parque El Pionono. Atienden 96 unidades; se organizaron relevos, carrotanques y piscinas de almacenamiento de agua. Se activó el protocolo de apoyo aéreo: las operaciones aéreas empiezan el viernes 25 de diciembre a primera hora. Hectáreas sin confirmar.",
+     "Gobernación de Cundinamarca",
+     "https://www.eltiempo.com/bogota/incendios-forestales-en-bogota-y-cundinamarca-este-jueves-24-de-diciembre-ultimos-reportes-novedades-y-pronunciamientos-sobre-las-emergencias-3611840"
+    ],
+    [
+     "2026-12-24T20:28",
+     "Según el informe preliminar de Bomberos de Cundinamarca, el incendio no ha sido extinguido; buena parte del perímetro estaba contenida antes de la reactivación, y los fuertes vientos mantienen la emergencia activa.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.infobae.com/colombia/2026/12/25/incendio-se-reactivo-en-sopo-cundinamarca-y-amenaza-el-entorno-del-parque-pionono-abelardo-de-la-espriella-ordeno-reforzar-la-respuesta/"
+    ],
+    [
+     "2026-12-24T19:56",
+     "La Gobernación precisa que entre las 96 unidades en terreno también hay Bomberos de Guatavita.",
+     "Gobernación de Cundinamarca",
+     "https://www.semana.com/nacion/regionales/articulo/incendio-en-sopo-abelardo-de-la-espriella-ordeno-a-la-ungrd-desplegar-todas-las-capacidades-para-sofocarlo/202606/"
+    ],
+    [
+     "2026-12-24T20:22",
+     "El presidente de la República informa que ordenó al director de la UNGRD desplegar todas las capacidades necesarias para sofocar el incendio. Sigue activo; hectáreas sin confirmar.",
+     "Presidencia de la República / UNGRD",
+     "https://www.semana.com/nacion/regionales/articulo/incendio-en-sopo-abelardo-de-la-espriella-ordeno-a-la-ungrd-desplegar-todas-las-capacidades-para-sofocarlo/202606/"
+    ],
+    [
+     "2026-12-25T01:49",
+     "En la noche del 24 de diciembre el gobernador informa que, según el último reporte del comando de Bomberos de Cundinamarca, el incendio está controlado en un 95 %. Después precisa que, según el comando de Bomberos de Sopó, no se requiere apoyo aéreo en la mañana del 25; un helicóptero con Bambi Bucket (Gobernación y CAR) queda en alistamiento desde las 6:30 a. m. por si cambian las condiciones. Hectáreas sin confirmar.",
+     "Gobernación de Cundinamarca / Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.eltiempo.com/colombia/otras-ciudades/gobernador-de-cundinamarca-jorge-emilio-rey-reporto-un-control-del-95-en-el-incendio-forestal-que-afecta-una-zona-de-reserva-del-municipio-de-sopo-3611865"
+    ],
+    [
+     "2026-12-25T08:43",
+     "En la mañana del 25 de diciembre el gobernador mantiene el reporte de 95 % de control; el helicóptero con sistema de extinción sigue en alerta desde las 6:30 a. m. sin realizar descargas de agua por ahora. Aún no hay informe oficial de extinción. Hectáreas sin confirmar.",
+     "Gobernación de Cundinamarca",
+     "https://www.semana.com/nacion/articulo/incendio-forestal-en-sopo-esta-controlado-en-un-95-confirma-el-gobernador-jorge-emilio-rey/202607/"
+    ],
+    [
+     "2026-12-25T09:05",
+     "El delegado departamental de Bomberos de Cundinamarca reporta la reignición de algunos focos en Sopó, que se están evaluando; se desplaza al lugar y se espera apoyo aéreo para el control y la liquidación, con la meta de lograr el control total durante el 25 de diciembre. Sin lesionados reportados. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
+    ],
+    [
+     "2026-12-25T10:22",
+     "Ante las altas temperaturas previstas para la tarde, el gobernador informa que el helicóptero de la Gobernación y la CAR ya está en Sopó e inició la operación sobre dos puntos calientes en el sector del Parque El Pionono, con descargas de agua con Bambi Bucket para evitar nuevas reactivaciones. En tierra, los grupos operativos trabajaron hasta pasada la medianoche (95 % de control) y retomaron el control y enfriamiento a las 6:00 a. m. Hectáreas sin confirmar.",
+     "Gobernación de Cundinamarca",
+     "https://www.elespectador.com/bogota/incendio-en-sopo-alcanza-95-de-control-pero-persisten-puntos-calientes/"
+    ],
+    [
+     "2026-12-25T10:22",
+     "Balance preliminar de la Delegación Departamental de Bomberos: afectación en bosque nativo y pastos, sin viviendas afectadas. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.elespectador.com/bogota/incendio-en-sopo-alcanza-95-de-control-pero-persisten-puntos-calientes/"
+    ],
+    [
+     "2026-12-25T10:33",
+     "La alcaldesa de Sopó indica que una de las hipótesis de las autoridades es que el incendio se originó en una fogata de turistas en los senderos del cerro. Se instaló un puesto de mando unificado; Bomberos de Cundinamarca mantiene monitoreo permanente y el helicóptero con Bambi Bucket descargó agua en focos de la parte alta por los fuertes vientos. Control del 95 %; sin reporte oficial de liquidación. Hectáreas sin confirmar.",
+     "Alcaldía de Sopó",
+     "https://www.bluradio.com/nacion/incendio-forestal-en-sopo-seria-causado-por-una-fogata-alcaldia-rg10"
+    ],
+    [
+     "2026-12-25T19:30",
+     "El gobernador informa que el incendio, activo desde la tarde del 24 de diciembre en inmediaciones del Parque El Pionono, fue extinguido al 100 %. A las labores en tierra se sumaron más de 35 descargas aéreas con más de 3.850 galones de agua; participaron más de 90 personas. Pide no hacer quemas a cielo abierto. Hectáreas sin confirmar. (Hora: publicación de la nota; el mensaje oficial no trae hora.)",
+     "Gobernación de Cundinamarca",
+     "https://www.infobae.com/colombia/2026/12/26/incendio-forestal-en-sopo-fue-extinguido-por-completo-gobernador-de-cundinamarca-pidio-a-la-ciudadania-no-hacer-quemas-a-cielo-abierto/"
+    ],
+    [
+     "2026-12-25T20:44",
+     "La Delegación Departamental de Bomberos de Cundinamarca, por medio de su delegado, confirma que el incendio cerca del Parque El Pionono quedó extinto al 100 % en la tarde del 25 de diciembre; el fuego afectó vegetación nativa. Hectáreas sin confirmar. (Hora: publicación de la nota; la fuente no da hora exacta de extinción.)",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/orden-publico/bomberos-cundinamarca-incendio-forestal-sopo-extinto-colombia-421320"
+    ],
+    [
+     "2026-12-25T21:45",
+     "Un oficial del Cuerpo de Bomberos de Cundinamarca señala como hipótesis que un grupo que acampaba en el sector habría dejado una fogata mal apagada, que los fuertes vientos reactivaron. La causa sigue en investigación. Hectáreas sin confirmar por fuente oficial. (Hora: publicación de la nota.)",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.elpais.com.co/colombia/controlan-incendio-forestal-en-sopo-cundinamarca-dejo-mas-de-30-hectareas-consumidas-por-las-llamas-2513.html"
+    ],
+    [
+     "2026-12-25T20:07",
+     "La Unidad para la Gestión del Riesgo de Cundinamarca reporta una afectación preliminar de 300 hectáreas por el incendio cerca del Parque El Pionono. Cifra preliminar, sujeta a confirmación. (Hora: publicación de la nota; el mensaje oficial no trae hora.)",
+     "UAEGRD Cundinamarca",
+     "https://www.eltiempo.com/colombia/extinguen-por-completo-el-incendio-forestal-en-sopo-confirmo-el-gobernador-jorge-emilio-rey-3611947"
+    ]
+   ]
+  },
+  {
+   "id": "bogota-20261224-aguas-claras",
+   "municipio": "Bogotá",
+   "lugar": "Sector Aguas Claras, localidad de San Cristóbal (cerros orientales)",
+   "lat": 4.711,
+   "lon": -74.072,
+   "estado": "controlado",
+   "inicio": "2026-12-24T11:30",
+   "act": "2026-12-24T12:22",
+   "ha": null,
+   "atienden": "Bomberos de Bogotá (estaciones Bellavista y Restrepo, Equipo de Incendios Forestales)",
+   "fuente": "Bomberos de Bogotá",
+   "url": "https://www.elespectador.com/bogota/bomberos-atienden-incendio-en-los-cerros-orientales-de-bogota-este-24-de-diciembre/",
+   "avance": [
+    [
+     "2026-12-24T11:30",
+     "Bomberos de Bogotá atienden incendio en cobertura vegetal en Aguas Claras (San Cristóbal) con las estaciones Bellavista y Restrepo y el Equipo de Incendios Forestales.",
+     "Bomberos de Bogotá",
+     "https://www.elespectador.com/bogota/bomberos-atienden-incendio-en-los-cerros-orientales-de-bogota-este-24-de-diciembre/"
+    ],
+    [
+     "2026-12-24T12:22",
+     "Bomberos de Bogotá informa que el incendio fue controlado, sin lesionados; indica que correspondería a una quema. Área afectada sin precisar.",
+     "Bomberos de Bogotá",
+     "https://www.eltiempo.com/bogota/reportan-fuerte-incendio-en-la-localidad-de-san-cristobal-de-bogota-gran-columna-de-humo-se-visualiza-desde-varios-sectores-de-la-capital-3611783"
+    ],
+    [
+     "2026-12-24T19:54",
+     "Balance de la directora de Bomberos de Bogotá: el 24 de diciembre se atendieron siete incendios forestales en la ciudad (tres en San Cristóbal y uno en Ciudad Bolívar, Suba, Bosa y Usme). Pide no hacer quemas ni fogatas en zonas boscosas.",
+     "Bomberos de Bogotá",
+     "https://www.eltiempo.com/bogota/incendios-forestales-en-bogota-y-cundinamarca-este-jueves-24-de-diciembre-ultimos-reportes-novedades-y-pronunciamientos-sobre-las-emergencias-3611840"
+    ],
+    [
+     "2026-12-24T11:52",
+     "La Alcaldía de Bogotá informa que Bomberos reportó el control del incendio de Aguas Claras a las 11:52 a. m., con afectación de fauna y vegetación en zona colindante con los Cerros Orientales. Área afectada sin precisar.",
+     "Alcaldía Mayor de Bogotá / Bomberos de Bogotá",
+     "https://bogota.gov.co/mi-ciudad/seguridad/2026-12/bomberos-bogota-atienden-incendios-forestales-aguas-claras-y-gibraltar"
+    ]
+   ]
+  },
+  {
+   "id": "soacha-20261224-km-106",
+   "municipio": "Soacha",
+   "lugar": "Kilómetro 106 (sector no precisado por la fuente oficial)",
+   "lat": 4.579,
+   "lon": -74.217,
+   "estado": "liquidado",
+   "inicio": "2026-12-24T00:00",
+   "act": "2026-12-25T09:05",
+   "ha": null,
+   "atienden": "No precisado en la fuente oficial (reportado por la Delegación Departamental de Bomberos de Cundinamarca)",
+   "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
+   "url": "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284",
+   "avance": [
+    [
+     "2026-12-24T23:30",
+     "El informe preliminar de la Delegación Departamental de Bomberos (corte 11:30 p. m.) incluye a Soacha entre los siete incendios forestales del 24 de diciembre en Cundinamarca. Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
+    ],
+    [
+     "2026-12-25T09:05",
+     "El delegado departamental de Bomberos de Cundinamarca informa que el incendio en Soacha, en el kilómetro 106, ya fue liquidado. Hectáreas sin confirmar.",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/incendio-forestal-en-sopo-nuevos-focos-y-apoyo-aereo-421284"
+    ]
+   ]
+  },
+  {
+   "id": "bogota-20261229-el-verjon",
+   "municipio": "Bogotá",
+   "lugar": "Vereda El Verjón, sector Alto de Silverio, localidad de Chapinero (cerros orientales)",
+   "lat": 4.711,
+   "lon": -74.072,
+   "estado": "controlado",
+   "inicio": "2026-12-29T00:00",
+   "act": "2026-12-29T17:08",
+   "ha": null,
+   "atienden": "Bomberos de Bogotá (equipo especializado de incendios forestales y equipo de Aeronaves No Tripuladas, SART)",
+   "fuente": "Bomberos de Bogotá",
+   "url": "https://www.elespectador.com/bogota/nuevo-incendio-forestal-en-bogota-bomberos-controlaron-emergencia-en-chapinero/",
+   "avance": [
+    [
+     "2026-12-29T17:08",
+     "Bomberos de Bogotá informa que controló un incendio forestal en la vereda El Verjón, Alto de Silverio (Chapinero), con apoyo de sus equipos de incendios forestales y de Aeronaves No Tripuladas (SART); sin lesionados reportados. Hora de inicio no informada (solo se registra la fecha); hectáreas sin precisar. (Hora: publicación de la nota.)",
+     "Bomberos de Bogotá",
+     "https://www.elespectador.com/bogota/nuevo-incendio-forestal-en-bogota-bomberos-controlaron-emergencia-en-chapinero/"
+    ]
+   ]
+  },
+  {
+   "id": "soacha-20261227-alo",
+   "municipio": "Soacha",
+   "lugar": "Sector de la Avenida Longitudinal de Occidente (ALO) (punto exacto no precisado por la fuente oficial)",
+   "lat": 4.579,
+   "lon": -74.217,
+   "estado": "en control",
+   "inicio": "2026-12-27T00:00",
+   "act": "2026-12-27T15:22",
+   "ha": null,
+   "atienden": "Cuerpo de Bomberos de Soacha, con acompañamiento y coordinación de la Unidad Departamental de Gestión del Riesgo de Cundinamarca; Policía de Soacha encargada de investigar",
+   "fuente": "Gobernación de Cundinamarca",
+   "url": "https://www.semana.com/nacion/articulo/gobernador-jorge-emilio-rey-reporta-incendio-en-soacha-y-pide-investigar-quien-esta-detras-no-estamos-frente-a-hechos-aislados/202606/",
+   "avance": [
+    [
+     "2026-12-27T13:52",
+     "El gobernador de Cundinamarca reporta un nuevo incendio forestal en el sector de la ALO, en Soacha, atendido por Bomberos de Soacha; la Unidad Departamental de Gestión del Riesgo coordina el acompañamiento. Señala que el fuego se repite semana tras semana en el mismo punto y que estaría provocado. Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar. (Hora: publicación de la nota.)",
+     "Gobernación de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/nuevo-incendio-soacha-gobernador-investigar-provocado-intencionalmente-421417"
+    ],
+    [
+     "2026-12-27T15:22",
+     "La Gobernación informa que Bomberos de Soacha permanecen en el corredor de la ALO en labores para controlar el fuego, que afectó la visibilidad en la vía durante el plan retorno; pidió a la Policía de Soacha investigar a los responsables. Sin reporte oficial posterior de control ni de liquidación. Hectáreas sin confirmar. (Hora: publicación de la nota.)",
+     "Gobernación de Cundinamarca",
+     "https://www.semana.com/nacion/articulo/gobernador-jorge-emilio-rey-reporta-incendio-en-soacha-y-pide-investigar-quien-esta-detras-no-estamos-frente-a-hechos-aislados/202606/"
+    ]
+   ]
+  },
+  {
+   "id": "soacha-20270101-san-nicolas",
+   "municipio": "Soacha",
+   "lugar": "Sector San Nicolás, zona cercana a planta de tratamiento (difícil acceso, a unos 40–45 min a pie)",
+   "lat": 4.579,
+   "lon": -74.217,
+   "estado": "activo",
+   "inicio": "2027-01-01T00:00",
+   "act": "2027-01-01T20:05",
+   "ha": null,
+   "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), con bomberos voluntarios de Mosquera y la Unidad de Gestión del Riesgo de Cundinamarca (más de 60 integrantes, según el gobernador); apoyo de Bomberos de Bogotá (estaciones Bosa y Kennedy, 14 unidades, 2 máquinas extintoras, 2 carrotanques, equipo especializado en incendios forestales y aeronaves no tripuladas) y helicóptero con Bambi Bucket de la Gobernación de Cundinamarca y la CAR",
+   "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
+   "url": "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/",
+   "avance": [
+    [
+     "2027-01-01T13:37",
+     "El delegado departamental de Bomberos de Cundinamarca reporta un incendio forestal en el sector San Nicolás de Soacha, cerca de una planta de tratamiento y de difícil acceso (40–45 min a pie). Lo atienden Bomberos oficiales y voluntarios. Como hipótesis, se habría originado por la caída de un volador (pólvora). Hora de inicio no informada (solo se registra la fecha); hectáreas sin confirmar. (Hora: publicación de la nota.)",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/"
+    ],
+    [
+     "2027-01-01T14:22",
+     "Según el capitán de Bomberos de Cundinamarca, unidades de Bomberos de Cundinamarca y de Soacha atienden el incendio (sector San Nicolás, zona de Mondoñedo); el acceso exige caminar 40–45 min. La columna de humo se desplaza hacia varias localidades de Bogotá. Bomberos de Bogotá desmintió un segundo incendio en los cerros orientales y atribuyó el humo a este evento. Sigue en atención; sin balance oficial de hectáreas. (Hora: actualización de la nota.)",
+     "Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.lafm.com.co/actualidad/bogota-soacha-incendio-forestal-mondonedo-genera-nube-de-humo-se-extiende-por-varias-localidades-421853"
+    ],
+    [
+     "2027-01-01T16:51",
+     "Bomberos de Bogotá informa que el humo del incendio se extiende al menos a ocho localidades (Bosa, Kennedy, Fontibón, Engativá, Santa Fe, Usaquén, Suba y Ciudad Bolívar). Según la nota, unidades de las estaciones Bosa y Kennedy y el equipo especializado en incendios forestales de Bogotá se desplazaron a apoyar las labores de control y supresión de Bomberos de Soacha y Cundinamarca. Sigue en atención; sin porcentaje de control ni balance oficial de hectáreas. (Hora: publicación de la nota.)",
+     "Bomberos de Bogotá",
+     "https://www.bluradio.com/regiones/bogota/incendio-forestal-soacha-humo-localidades-bogota-bomberos-apoyan-control-rs15"
+    ],
+    [
+     "2027-01-01T18:20",
+     "La Alcaldía de Bogotá (corte 6:20 p. m.) informa que continúan las labores de control y extinción en la vereda San Nicolás. Bomberos de Bogotá aporta 14 unidades, 2 máquinas extintoras, 2 carrotanques, equipo especializado en incendios forestales y aeronaves no tripuladas, en apoyo a Bomberos de Soacha y Cundinamarca. El delegado departamental de Bomberos lo califica como un incendio forestal de gran magnitud. Sin porcentaje de control ni balance oficial de hectáreas.",
+     "Alcaldía de Bogotá / Bomberos de Bogotá",
+     "https://bogota.gov.co/mi-ciudad/seguridad/2027-01/bomberos-atienden-incendio-forestal-en-soacha-y-humo-cubre-bogota"
+    ],
+    [
+     "2027-01-01T20:05",
+     "El gobernador de Cundinamarca informa que se activó apoyo aéreo (helicóptero con sistema Bambi Bucket de la Gobernación de Cundinamarca y la CAR) a solicitud del comando de incidente; más de 60 integrantes de organismos de emergencia trabajan en la zona. Según el delegado departamental de Bomberos, el helicóptero llevaba más de 14 descargas y apoyan también bomberos voluntarios de Mosquera. Hacia las 7:30 p. m. el fuego aún no estaba controlado por el terreno y el difícil acceso; el gobernador indicó que no representa riesgo para viviendas del sector. Sin porcentaje de control ni balance oficial de hectáreas. (Hora: publicación de la nota.)",
+     "Gobernación de Cundinamarca / Delegación Departamental de Bomberos de Cundinamarca",
+     "https://www.eltiempo.com/bogota/video-con-helicoptero-carrotanques-y-mas-de-60-bomberos-asi-atienden-el-incendio-forestal-en-soacha-3613181"
+    ]
+   ]
+  }
+ ]
 }
