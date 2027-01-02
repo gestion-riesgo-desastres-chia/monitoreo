@@ -1,5 +1,5 @@
 {
- "t": "2027-01-02T02:41:00-05:00",
+ "t": "2027-01-02T03:42:00-05:00",
  "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
  "e": [
   {
@@ -250,10 +250,10 @@
    "lugar": "Sector San Nicolás, zona cercana a planta de tratamiento (difícil acceso, a unos 40–45 min a pie)",
    "lat": 4.579,
    "lon": -74.217,
-   "estado": "activo",
+   "estado": "controlado",
    "inicio": "2027-01-01T00:00",
-   "act": "2027-01-01T20:05",
-   "ha": null,
+   "act": "2027-01-01T20:10",
+   "ha": 6,
    "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), con bomberos voluntarios de Mosquera y la Unidad de Gestión del Riesgo de Cundinamarca (más de 60 integrantes, según el gobernador); apoyo de Bomberos de Bogotá (estaciones Bosa y Kennedy, 14 unidades, 2 máquinas extintoras, 2 carrotanques, equipo especializado en incendios forestales y aeronaves no tripuladas) y helicóptero con Bambi Bucket de la Gobernación de Cundinamarca y la CAR",
    "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
    "url": "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/",
@@ -287,6 +287,12 @@
      "El gobernador de Cundinamarca informa que se activó apoyo aéreo (helicóptero con sistema Bambi Bucket de la Gobernación de Cundinamarca y la CAR) a solicitud del comando de incidente; más de 60 integrantes de organismos de emergencia trabajan en la zona. Según el delegado departamental de Bomberos, el helicóptero llevaba más de 14 descargas y apoyan también bomberos voluntarios de Mosquera. Hacia las 7:30 p. m. el fuego aún no estaba controlado por el terreno y el difícil acceso; el gobernador indicó que no representa riesgo para viviendas del sector. Sin porcentaje de control ni balance oficial de hectáreas. (Hora: publicación de la nota.)",
      "Gobernación de Cundinamarca / Delegación Departamental de Bomberos de Cundinamarca",
      "https://www.eltiempo.com/bogota/video-con-helicoptero-carrotanques-y-mas-de-60-bomberos-asi-atienden-el-incendio-forestal-en-soacha-3613181"
+    ],
+    [
+     "2027-01-01T20:10",
+     "La Alcaldía de Bogotá (corte 8:10 p. m.) informa que se controla el avance del incendio en la vereda San Nicolás y se procede a la liquidación de puntos calientes. Área afectada: seis hectáreas. Sin reporte oficial de liquidación total.",
+     "Alcaldía de Bogotá / Bomberos de Bogotá",
+     "https://bogota.gov.co/mi-ciudad/seguridad/2027-01/bomberos-atienden-incendio-forestal-en-soacha-y-humo-cubre-bogota"
     ]
    ]
   }
