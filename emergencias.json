@@ -1,5 +1,5 @@
 {
-  "t": "2027-01-01T18:40:00-05:00",
+  "t": "2027-01-01T19:45:00-05:00",
   "nota": "Reportes de emergencia por incendio en municipios vecinos. Lo actualiza la Oficina de Gestión del Riesgo de Chía.",
   "e": [
     {
@@ -252,9 +252,9 @@
       "lon": -74.217,
       "estado": "activo",
       "inicio": "2027-01-01T00:00",
-      "act": "2027-01-01T16:51",
+      "act": "2027-01-01T18:20",
       "ha": null,
-      "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), según el delegado departamental de Bomberos de Cundinamarca; apoyo de Bomberos de Bogotá (estaciones Bosa y Kennedy y equipo especializado en incendios forestales)",
+      "atienden": "Bomberos de Cundinamarca y Cuerpo de Bomberos de Soacha (oficiales y voluntarios), según el delegado departamental de Bomberos de Cundinamarca; apoyo de Bomberos de Bogotá (estaciones Bosa y Kennedy, 14 unidades, 2 máquinas extintoras, 2 carrotanques, equipo especializado en incendios forestales y aeronaves no tripuladas)",
       "fuente": "Delegación Departamental de Bomberos de Cundinamarca",
       "url": "https://www.elespectador.com/bogota/se-reporta-incendio-forestal-en-soacha-bomberos-atienden-la-emergencia/",
       "avance": [
@@ -275,6 +275,12 @@
           "Bomberos de Bogotá informa que el humo del incendio se extiende al menos a ocho localidades (Bosa, Kennedy, Fontibón, Engativá, Santa Fe, Usaquén, Suba y Ciudad Bolívar). Según la nota, unidades de las estaciones Bosa y Kennedy y el equipo especializado en incendios forestales de Bogotá se desplazaron a apoyar las labores de control y supresión de Bomberos de Soacha y Cundinamarca. Sigue en atención; sin porcentaje de control ni balance oficial de hectáreas. (Hora: publicación de la nota.)",
           "Bomberos de Bogotá",
           "https://www.bluradio.com/regiones/bogota/incendio-forestal-soacha-humo-localidades-bogota-bomberos-apoyan-control-rs15"
+        ],
+        [
+          "2027-01-01T18:20",
+          "La Alcaldía de Bogotá (corte 6:20 p. m.) informa que continúan las labores de control y extinción en la vereda San Nicolás. Bomberos de Bogotá aporta 14 unidades, 2 máquinas extintoras, 2 carrotanques, equipo especializado en incendios forestales y aeronaves no tripuladas, en apoyo a Bomberos de Soacha y Cundinamarca. El delegado departamental de Bomberos lo califica como un incendio forestal de gran magnitud. Sin porcentaje de control ni balance oficial de hectáreas.",
+          "Alcaldía de Bogotá / Bomberos de Bogotá",
+          "https://bogota.gov.co/mi-ciudad/seguridad/2027-01/bomberos-atienden-incendio-forestal-en-soacha-y-humo-cubre-bogota"
         ]
       ]
     }
